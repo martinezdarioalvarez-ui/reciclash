@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Código QR simulado (mismo dibujo que el SVG de la simulación HTML) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp"
+    android:height="144dp"
+    android:viewportWidth="150"
+    android:viewportHeight="150">
+    <path android:fillColor="#000000" android:fillType="evenOdd"
+        android:pathData="M10,10 h40 v40 h-40 z M20,20 v20 h20 v-20 z" />
+    <path android:fillColor="#000000" android:fillType="evenOdd"
+        android:pathData="M100,10 h40 v40 h-40 z M110,20 v20 h20 v-20 z" />
+    <path android:fillColor="#000000" android:fillType="evenOdd"
+        android:pathData="M10,100 h40 v40 h-40 z M20,110 v20 h20 v-20 z" />
+    <path android:fillColor="#000000" android:pathData="M60,10 h10 v30 h-10 z" />
+    <path android:fillColor="#000000" android:pathData="M75,20 h15 v15 h-15 z" />
+    <path android:fillColor="#000000" android:pathData="M100,60 h40 v10 h-40 z" />
+    <path android:fillColor="#000000" android:pathData="M60,60 h20 v20 h-20 z" />
+    <path android:fillColor="#000000" android:pathData="M10,60 h30 v10 h-30 z" />
+    <path android:fillColor="#000000" android:pathData="M60,90 h15 v40 h-15 z" />
+    <path android:fillColor="#000000" android:pathData="M90,100 h50 v15 h-50 z" />
+    <path android:fillColor="#000000" android:pathData="M110,125 h30 v15 h-30 z" />
+</vector>

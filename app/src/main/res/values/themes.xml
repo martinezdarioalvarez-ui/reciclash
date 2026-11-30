@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tema principal de la app: Material 3 claro con la paleta RECICLASH y la fuente Inter -->
+    <style name="Theme.Reciclash" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/mint_btn</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/emerald_100</item>
+        <item name="colorOnPrimaryContainer">@color/dark_green</item>
+        <item name="colorSecondary">@color/dark_green</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorTertiary">@color/petrol</item>
+        <item name="colorError">@color/red_600</item>
+        <item name="android:colorBackground">@color/white</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/slate_800</item>
+        <item name="colorOnSurfaceVariant">@color/slate_500</item>
+        <item name="colorControlNormal">@color/slate_400</item>
+
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/white</item>
+
+        <item name="materialButtonStyle">@style/Widget.Reciclash.Button</item>
+        <item name="textInputStyle">@style/Widget.Reciclash.TextInput</item>
+        <item name="bottomNavigationStyle">@style/Widget.Reciclash.BottomNavigation</item>
+    </style>
+
+    <!-- Estilo de los diálogos con esquinas redondeadas (equivalente a los "modales" del HTML) -->
+    <style name="ThemeOverlay.Reciclash.Dialog" parent="ThemeOverlay.Material3.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowMinWidthMajor">88%</item>
+        <item name="android:windowMinWidthMinor">88%</item>
+        <item name="android:backgroundDimAmount">0.6</item>
+        <item name="android:windowAnimationStyle">@style/Animation.Reciclash.Dialog</item>
+    </style>
+
+    <style name="Animation.Reciclash.Dialog" parent="">
+        <item name="android:windowEnterAnimation">@anim/dialog_enter</item>
+        <item name="android:windowExitAnimation">@anim/dialog_exit</item>
+    </style>
+
+</resources>

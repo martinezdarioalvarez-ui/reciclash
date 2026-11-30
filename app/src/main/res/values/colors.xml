@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta de marca RECICLASH (idéntica a la configuración de Tailwind del HTML original) -->
+    <color name="mint">#10B981</color>
+    <color name="mint_btn">#0D9488</color>
+    <color name="mint_hover">#0F766E</color>
+    <color name="dark_green">#005F53</color>
+    <color name="dark_green_pressed">#00483F</color>
+    <color name="petrol">#1E3A5F</color>
+    <color name="eco_bg">#F0FDF4</color>
+
+    <!-- Neutros (escala slate) -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="slate_50">#F8FAFC</color>
+    <color name="slate_100">#F1F5F9</color>
+    <color name="slate_200">#E2E8F0</color>
+    <color name="slate_300">#CBD5E1</color>
+    <color name="slate_400">#94A3B8</color>
+    <color name="slate_500">#64748B</color>
+    <color name="slate_600">#475569</color>
+    <color name="slate_700">#334155</color>
+    <color name="slate_800">#1E293B</color>
+    <color name="slate_900">#0F172A</color>
+    <color name="toast_bg">#E60F172A</color>
+    <color name="scrim">#99000000</color>
+    <color name="overlay_dark">#B3000000</color>
+
+    <!-- Acentos -->
+    <color name="emerald_50">#ECFDF5</color>
+    <color name="emerald_100">#D1FAE5</color>
+    <color name="emerald_200">#A7F3D0</color>
+    <color name="emerald_300">#6EE7B7</color>
+    <color name="emerald_400">#34D399</color>
+    <color name="emerald_600">#059669</color>
+    <color name="emerald_800">#065F46</color>
+    <color name="amber_50">#FFFBEB</color>
+    <color name="amber_300">#FCD34D</color>
+    <color name="amber_500">#F59E0B</color>
+    <color name="amber_600">#D97706</color>
+    <color name="blue_50">#EFF6FF</color>
+    <color name="blue_100">#DBEAFE</color>
+    <color name="blue_200">#BFDBFE</color>
+    <color name="blue_600">#2563EB</color>
+    <color name="red_50">#FEF2F2</color>
+    <color name="red_500">#EF4444</color>
+    <color name="red_600">#DC2626</color>
+    <color name="gray_400">#9CA3AF</color>
+
+    <!-- Blancos translúcidos para tarjetas con degradado -->
+    <color name="white_10">#1AFFFFFF</color>
+    <color name="white_15">#26FFFFFF</color>
+    <color name="white_20">#33FFFFFF</color>
+    <color name="white_90">#E6FFFFFF</color>
+    <color name="black_30">#4D000000</color>
+</resources>

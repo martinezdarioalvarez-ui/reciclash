@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Primer plano del ícono adaptativo: el logo RECICLASH centrado dentro de la zona segura de 66dp -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.4125"
+        android:scaleY="0.4125"
+        android:translateX="12.75"
+        android:translateY="12.75">
+        <path
+            android:fillColor="#0D9488"
+            android:pathData="M100,20 C60,20 30,50 30,90 L55,90 L40,115 L25,90 L48,90 C48,60 70,38 100,38 C115,38 128,44 138,53 L126,65 L160,70 L155,36 L143,48 C130,31 116,20 100,20 Z" />
+        <path
+            android:fillColor="#005F53"
+            android:pathData="M170,110 L145,110 L160,85 L175,110 L152,110 C152,140 130,162 100,162 C85,162 72,156 62,147 L74,135 L40,130 L45,164 L57,152 C70,169 84,180 100,180 C140,180 170,150 170,110 Z" />
+        <path
+            android:fillColor="#F0FDF4"
+            android:strokeColor="#005F53"
+            android:strokeWidth="4"
+            android:pathData="M72,100 a28,28 0 1,0 56,0 a28,28 0 1,0 -56,0 Z" />
+        <path android:fillColor="#10B981" android:pathData="M93,85 L107,85 L107,115 L93,115 Z" />
+        <path android:fillColor="#0D9488" android:pathData="M96,80 L104,80 L104,85 L96,85 Z" />
+        <path
+            android:fillColor="#EF4444"
+            android:pathData="M75,55 C65,55 58,62 58,72 C58,85 75,102 75,102 C75,102 92,85 92,72 C92,62 85,55 75,55 Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M71,70 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z" />
+        <path
+            android:fillColor="#9CA3AF"
+            android:pathData="M125,55 C115,55 108,62 108,72 C108,85 125,102 125,102 C125,102 142,85 142,72 C142,62 135,55 125,55 Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M121,70 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z" />
+    </group>
+</vector>

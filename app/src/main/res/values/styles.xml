@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ===== Tipografía (pesos de Inter) ===== -->
+    <style name="Text" parent="">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:textColor">@color/slate_800</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Text.Medium">
+        <item name="android:fontFamily">@font/inter_medium</item>
+    </style>
+    <style name="Text.SemiBold">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+    </style>
+    <style name="Text.Bold">
+        <item name="android:fontFamily">@font/inter_bold</item>
+    </style>
+    <style name="Text.Black">
+        <item name="android:fontFamily">@font/inter_black</item>
+    </style>
+
+    <!-- Títulos de barra superior en pantallas secundarias -->
+    <style name="Text.ScreenTitle" parent="Text.Bold">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/petrol</item>
+    </style>
+    <!-- Etiquetas de sección en mayúsculas ("ACTIVIDAD RECIENTE") -->
+    <style name="Text.SectionLabel" parent="Text.Bold">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/slate_700</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.04</item>
+    </style>
+    <!-- Etiquetas de los campos del formulario de registro -->
+    <style name="Text.FieldLabel" parent="Text.SemiBold">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/slate_600</item>
+        <item name="android:layout_marginBottom">6dp</item>
+    </style>
+    <style name="Text.Caption" parent="Text">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/slate_500</item>
+    </style>
+
+    <!-- ===== Botones ===== -->
+    <style name="Widget.Reciclash.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="backgroundTint">@color/mint_btn</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="iconTint">@color/white</item>
+        <item name="iconSize">18dp</item>
+        <item name="rippleColor">@color/mint_hover</item>
+    </style>
+    <style name="Widget.Reciclash.Button.Dark">
+        <item name="backgroundTint">@color/dark_green</item>
+        <item name="rippleColor">@color/dark_green_pressed</item>
+    </style>
+    <style name="Widget.Reciclash.Button.Amber">
+        <item name="backgroundTint">@color/amber_500</item>
+        <item name="android:textColor">@color/slate_900</item>
+        <item name="iconTint">@color/slate_900</item>
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="rippleColor">@color/amber_600</item>
+    </style>
+    <style name="Widget.Reciclash.Button.Neutral">
+        <item name="backgroundTint">@color/slate_100</item>
+        <item name="android:textColor">@color/slate_700</item>
+        <item name="iconTint">@color/slate_700</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="rippleColor">@color/slate_200</item>
+    </style>
+    <!-- Variante compacta (botones dentro de tarjetas y diálogos) -->
+    <style name="Widget.Reciclash.Button.Small">
+        <item name="android:minHeight">44dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+    </style>
+    <style name="Widget.Reciclash.Button.Small.Dark">
+        <item name="backgroundTint">@color/dark_green</item>
+        <item name="rippleColor">@color/dark_green_pressed</item>
+    </style>
+    <style name="Widget.Reciclash.Button.Small.Neutral">
+        <item name="backgroundTint">@color/slate_100</item>
+        <item name="android:textColor">@color/slate_700</item>
+        <item name="rippleColor">@color/slate_200</item>
+    </style>
+    <style name="Widget.Reciclash.Button.Link" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/slate_600</item>
+        <item name="rippleColor">@color/emerald_100</item>
+    </style>
+
+    <!-- Botones circulares de ícono (volver, perfil, cerrar sesión) -->
+    <style name="Widget.Reciclash.IconButton" parent="">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:background">@drawable/bg_icon_button_neutral</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:padding">10dp</item>
+        <item name="tint">@color/slate_700</item>
+    </style>
+    <style name="Widget.Reciclash.IconButton.Danger">
+        <item name="android:background">@drawable/bg_icon_button_danger</item>
+        <item name="tint">@color/red_600</item>
+    </style>
+
+    <!-- Selector de rol (Alumno / Profesor) -->
+    <style name="Widget.Reciclash.RoleToggle" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">40dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="backgroundTint">@color/toggle_bg</item>
+        <item name="android:textColor">@color/toggle_text</item>
+        <item name="strokeColor">@color/toggle_stroke</item>
+        <item name="cornerRadius">10dp</item>
+    </style>
+
+    <!-- ===== Campos de texto ===== -->
+    <style name="Widget.Reciclash.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="hintEnabled">false</item>
+        <item name="boxBackgroundColor">@color/slate_50</item>
+        <item name="boxStrokeColor">@color/input_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">1.5dp</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="startIconTint">@color/slate_400</item>
+        <item name="android:textColorHint">@color/slate_400</item>
+    </style>
+    <style name="Widget.Reciclash.EditText" parent="">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/slate_700</item>
+        <item name="android:textColorHint">@color/slate_400</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+    </style>
+
+    <!-- ===== Navegación inferior ===== -->
+    <style name="Widget.Reciclash.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/white</item>
+        <item name="itemIconTint">@color/bottom_nav_item</item>
+        <item name="itemTextColor">@color/bottom_nav_item</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Reciclash.BottomNavigation.Indicator</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.Reciclash.BottomNav</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.Reciclash.BottomNav</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="elevation">0dp</item>
+    </style>
+    <style name="Widget.Reciclash.BottomNavigation.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/emerald_100</item>
+    </style>
+    <style name="TextAppearance.Reciclash.BottomNav" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+</resources>
