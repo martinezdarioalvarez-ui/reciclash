@@ -1,0 +1,4 @@
+// Archivo de compilación raíz: solo declara el plugin de Android (proyecto 100% Java).
+plugins {
+    alias(libs.plugins.android.application) apply false
+}

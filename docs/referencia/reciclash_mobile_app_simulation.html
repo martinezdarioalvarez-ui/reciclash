@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RECICLASH - ¡Reciclar es ganar!</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mint: '#10b981',
+                        mintBtn: '#0D9488',
+                        mintHover: '#0F766E',
+                        darkGreen: '#005F53',
+                        petrol: '#1E3A5F',
+                        ecoBg: '#F0FDF4'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #005F53 0%, #1E3A5F 100%);
+        }
+        /* Custom scrollbar for mobile container */
+        .phone-screen::-webkit-scrollbar {
+            width: 5px;
+        }
+        .phone-screen::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .phone-screen::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-4">
+
+    <!-- Phone Mockup Container -->
+    <div class="relative w-full max-w-[410px] h-[850px] max-h-[95vh] bg-white rounded-[45px] shadow-2xl border-[10px] border-slate-900 overflow-hidden flex flex-col">
+        
+        <!-- Phone Notch & Status Bar -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-36 h-6 bg-slate-900 rounded-b-2xl z-50 flex items-center justify-center">
+            <div class="w-3 h-3 rounded-full bg-slate-800 mr-3"></div>
+            <div class="w-10 h-1 bg-slate-800 rounded-full"></div>
+        </div>
+
+        <!-- App Viewport -->
+         <div id="app-viewport" class="relative w-full h-full overflow-y-auto phone-screen pt-8 pb-6 px-5 flex flex-col justify-between bg-white text-slate-800">
+            
+            <!-- Dynamic Content Container -->
+            <div id="screen-content" class="w-full flex-1 flex flex-col">
+                <!-- Content will be loaded via JS -->
+            </div>
+
+         </div>
+    </div>
+
+    <!-- Modal Notification / Privacy / QR -->
+    <div id="modal-container" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div id="modal-content" class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl transform transition-all scale-95 opacity-0">
+            <!-- Modal body injected dynamically -->
+        </div>
+    </div>
+
+    <script>
+        // --- Application State ---
+        const state = {
+            currentScreen: 'login', // 'login', 'register', 'student_home', 'professor_home', 'scanner', 'map', 'profile'
+            user: {
+                username: '',
+                role: 'Alumno', // 'Alumno' or 'Profesor'
+                name: 'Carlos Mendoza',
+                career: 'Ingeniería en Sistemas',
+                gradeGroup: '4° "B"',
+                expPoints: 120,
+                bonusPoints: 64, // out of 100
+                scannedCountToday: 2, // 1st (+8), 2nd (+4) -> next is (+2)
+                history: [
+                    { item: 'Botella PET', type: 'Plástico', exp: 10, bonus: 8, date: 'Hoy, 10:30 AM' },
+                    { item: 'Lata de Aluminio', type: 'Metal', exp: 10, bonus: 4, date: 'Ayer, 03:15 PM' }
+                ]
+            },
+            professorData: {
+                department: 'Ingeniería y Tecnologías',
+                email: 'c.profesor@reciclash.edu',
+                redeemedStudents: [
+                    { id: 'REC-2026-001', name: 'Ana Sofía Pérez', career: 'Ing. Industrial', grade: '3° A', date: '04/11/2026', pts: 100 },
+                    { id: 'REC-2026-042', name: 'Luis Fernando Gómez', career: 'Ing. Sistemas', grade: '4° B', date: '03/11/2026', pts: 100 }
+                ]
+            }
+        };
+
+        // --- Render Engine ---
+        function render() {
+            const container = document.getElementById('screen-content');
+            container.innerHTML = '';
+
+            switch(state.currentScreen) {
+                case 'login':
+                    container.innerHTML = renderLoginScreen();
+                    attachLoginEvents();
+                    break;
+                case 'register':
+                    container.innerHTML = renderRegisterScreen();
+                    attachRegisterEvents();
+                    break;
+                case 'student_home':
+                    container.innerHTML = renderStudentHomeScreen();
+                    attachStudentHomeEvents();
+                    break;
+                case 'professor_home':
+                    container.innerHTML = renderProfessorHomeScreen();
+                    attachProfessorHomeEvents();
+                    break;
+                case 'scanner':
+                    container.innerHTML = renderScannerScreen();
+                    attachScannerEvents();
+                    break;
+                case 'map':
+                    container.innerHTML = renderMapScreen();
+                    attachMapEvents();
+                    break;
+                case 'profile':
+                    container.innerHTML = renderProfileScreen();
+                    attachProfileEvents();
+                    break;
+            }
+        }
+
+        // --- Screen 1: Login (Exacto a la referencia visual) ---
+        function renderLoginScreen() {
+            return `
+                <div class="my-auto flex flex-col items-center pt-6 pb-4">
+                    <!-- Logo / Reference Graphic -->
+                    <div class="w-36 h-36 mb-4 flex items-center justify-center relative">
+                        <!-- Custom SVG Vector Matching Reference Logo -->
+                        <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
+                            <!-- Recycling Arrows in Dark Green & Teal -->
+                            <path d="M100 20 C60 20 30 50 30 90 L55 90 L40 115 L25 90 L48 90 C48 60 70 38 100 38 C115 38 128 44 138 53 L126 65 L160 70 L155 36 L143 48 C130 31 116 20 100 20 Z" fill="#0D9488"/>
+                            <path d="M170 110 L145 110 L160 85 L175 110 L152 110 C152 140 130 162 100 162 C85 162 72 156 62 147 L74 135 L40 130 L45 164 L57 152 C70 169 84 180 100 180 C140 180 170 150 170 110 Z" fill="#005F53"/>
+                            <!-- Location Pins and Bottle Icons inside -->
+                            <circle cx="100" cy="100" r="28" fill="#F0FDF4" stroke="#005F53" stroke-width="4"/>
+                            <path d="M93 85 L107 85 L107 115 L93 115 Z" fill="#10b981" rx="2"/>
+                            <path d="M96 80 L104 80 L104 85 L96 85 Z" fill="#0D9488"/>
+                            <path d="M75 55 C65 55 58 62 58 72 C58 85 75 102 75 102 C75 102 92 85 92 72 C92 62 85 55 75 55 Z" fill="#EF4444"/>
+                            <circle cx="75" cy="70" r="4" fill="white"/>
+                            <path d="M125 55 C115 55 108 62 108 72 C108 85 125 102 125 102 C125 102 142 85 142 72 C142 62 135 55 125 55 Z" fill="#9CA3AF"/>
+                            <circle cx="125" cy="70" r="4" fill="white"/>
+                        </svg>
+                    </div>
+
+                    <!-- Title & Slogan -->
+                    <h1 class="text-2xl font-bold tracking-tight text-[#1E3A5F] text-center">RECICLASH</h1>
+                    <p class="text-sm font-semibold text-[#0D9488] mb-6 tracking-wide">¡Reciclar es ganar!</p>
+
+                    <!-- Form Inputs -->
+                    <form id="login-form" class="w-full space-y-4">
+                        <div>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                                <input type="text" id="login-user" required placeholder="Usuario o Correo" 
+                                    class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#0D9488] focus:bg-white transition-all text-sm shadow-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+                                <input type="password" id="login-pass" required placeholder="Contraseña" 
+                                    class="w-full pl-11 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#0D9488] focus:bg-white transition-all text-sm shadow-sm">
+                            </div>
+                        </div>
+
+                        <!-- Role Selector quick badge -->
+                        <div class="flex items-center justify-between px-1 text-xs text-slate-600">
+                            <span>Seleccionar rol simulado:</span>
+                            <select id="login-role" class="bg-slate-100 border border-slate-300 rounded-lg px-2 py-1 font-medium text-[#005F53] focus:outline-none">
+                                <option value="Alumno">Alumno</option>
+                                <option value="Profesor">Profesor</option>
+                            </select>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" 
+                            class="w-full py-3.5 bg-[#0D9488] hover:bg-[#0F766E] text-white font-semibold rounded-xl shadow-lg shadow-teal-600/30 transition-all transform active:scale-95 text-base flex items-center justify-center space-x-2 mt-2">
+                            <span>Ingresar</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </form>
+
+                    <!-- Links -->
+                    <div class="mt-6 flex flex-col items-center space-y-3 w-full">
+                        <button id="btn-goto-register" class="text-sm font-medium text-slate-600 hover:text-[#0D9488] transition-colors">
+                            Crear cuenta
+                        </button>
+                        <button id="btn-privacy" class="text-xs text-slate-400 hover:text-slate-600 underline">
+                            Aviso de Privacidad
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function attachLoginEvents() {
+            document.getElementById('login-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const username = document.getElementById('login-user').value;
+                const role = document.getElementById('login-role').value;
+                state.user.username = username || (role === 'Alumno' ? 'Carlos M.' : 'Dr. Roberto');
+                state.user.role = role;
+
+                showToast(`¡Bienvenido de nuevo, ${state.user.username}!`);
+                setTimeout(() => {
+                    state.currentScreen = role === 'Alumno' ? 'student_home' : 'professor_home';
+                    render();
+                }, 800);
+            });
+
+            document.getElementById('btn-goto-register').addEventListener('click', () => {
+                state.currentScreen = 'register';
+                render();
+            });
+
+            document.getElementById('btn-privacy').addEventListener('click', () => {
+                showModal(`
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-emerald-100 text-[#005F53] rounded-full flex items-center justify-center mx-auto mb-3 text-xl">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">Aviso de Privacidad RECICLASH</h3>
+                        <p class="text-xs text-slate-600 text-left leading-relaxed mb-4">
+                            En cumplimiento con la Ley de Protección de Datos Universitarios, RECICLASH recopila información de reciclaje y puntos de clase con fines exclusivamente académicos y de gamificación institucional. Tus datos biométricos o de cámara son procesados de forma segura mediante IA multimodal sin almacenamiento permanente de imágenes personales.
+                        </p>
+                        <button onclick="closeModal()" class="w-full py-2.5 bg-[#005F53] text-white rounded-xl font-medium text-sm">Entendido</button>
+                    </div>
+                `);
+            });
+        }
+
+        // --- Screen: Register ---
+        function renderRegisterScreen() {
+            return `
+                <div class="py-4 flex flex-col h-full">
+                    <div class="flex items-center mb-4">
+                        <button id="btn-back-login" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-200">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <h2 class="text-lg font-bold text-[#1E3A5F] ml-3">Crear Cuenta RECICLASH</h2>
+                    </div>
+
+                    <form id="register-form" class="space-y-3.5 flex-1 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Tipo de Usuario</label>
+                                <select id="reg-role" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:border-[#0D9488]">
+                                    <option value="Alumno">Alumno</option>
+                                    <option value="Profesor">Profesor</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nombre Completo</label>
+                                <input type="text" required placeholder="Ej. Sofía Hernández" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0D9488]">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Correo Electrónico Institucional</label>
+                                <input type="email" required placeholder="usuario@universidad.edu" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0D9488]">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2" id="student-extra-fields">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Carrera</label>
+                                    <input type="text" placeholder="Ej. Ing. Sistemas" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0D9488]">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Grado y Grupo</label>
+                                    <input type="text" placeholder="Ej. 4° B" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0D9488]">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Contraseña</label>
+                                <input type="password" required placeholder="••••••••" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0D9488]">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 bg-[#005F53] hover:bg-[#00483f] text-white font-semibold rounded-xl shadow-md transition-all text-sm mt-4">
+                            Completar Registro y Acceder
+                        </button>
+                    </form>
+                </div>
+            `;
+        }
+
+        function attachRegisterEvents() {
+            document.getElementById('btn-back-login').addEventListener('click', () => {
+                state.currentScreen = 'login';
+                render();
+            });
+
+            const roleSelect = document.getElementById('reg-role');
+            const studentExtra = document.getElementById('student-extra-fields');
+            roleSelect.addEventListener('change', (e) => {
+                studentExtra.style.display = e.target.value === 'Profesor' ? 'none' : 'grid';
+            });
+
+            document.getElementById('register-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                showToast('¡Cuenta creada exitosamente!');
+                setTimeout(() => {
+                    state.currentScreen = roleSelect.value === 'Alumno' ? 'student_home' : 'professor_home';
+                    render();
+                }, 800);
+            });
+        }
+
+        // --- Screen 2: Student Home (Main Dashboard) ---
+        function renderStudentHomeScreen() {
+            const bonusProgress = Math.min(state.user.bonusPoints, 100);
+            const canGenerateQR = bonusProgress >= 100;
+
+            return `
+                <div class="flex flex-col h-full pb-2">
+                    <!-- Top Header Bar -->
+                    <div class="flex items-center justify-between pt-2 mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-11 h-11 rounded-full bg-emerald-100 text-[#005F53] flex items-center justify-center font-bold text-lg border-2 border-[#0D9488]">
+                                ${state.user.name.charAt(0)}
+                            </div>
+                            <div>
+                                <h2 class="text-xs text-slate-500 font-medium">Hola, bienvenido</h2>
+                                <h3 class="text-sm font-bold text-[#1E3A5F]">${state.user.name}</h3>
+                            </div>
+                        </div>
+                        <button id="nav-profile" class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center hover:bg-slate-200">
+                            <i class="fa-solid fa-user-gear text-sm"></i>
+                        </button>
+                    </div>
+
+                    <!-- Gamification & Points Card -->
+                    <div class="bg-gradient-to-br from-[#005F53] to-[#1E3A5F] text-white p-4 rounded-2xl shadow-lg mb-4 relative overflow-hidden">
+                        <div class="absolute -right-6 -bottom-6 w-28 h-28 bg-white/10 rounded-full blur-xl"></div>
+                        
+                        <div class="flex justify-between items-center mb-3">
+                            <div>
+                                <span class="text-xs uppercase tracking-wider text-emerald-300 font-semibold">Puntos de Nivel (EXP)</span>
+                                <div class="text-2xl font-black">${state.user.expPoints} EXP</div>
+                            </div>
+                            <div class="bg-white/20 px-3 py-1 rounded-full text-xs backdrop-blur-sm font-medium">
+                                Nivel 3 🌱
+                            </div>
+                        </div>
+
+                        <!-- Bonus Progress Bar -->
+                        <div class="mt-3 pt-3 border-t border-white/15">
+                            <div class="flex justify-between items-center text-xs mb-1">
+                                <span class="font-medium text-emerald-100">Bonus para Puntos de Clases</span>
+                                <span class="font-bold text-amber-300">${bonusProgress} / 100 pts</span>
+                            </div>
+                            <div class="w-full bg-black/30 h-3 rounded-full overflow-hidden p-0.5">
+                                <div class="bg-gradient-to-r from-emerald-400 to-amber-300 h-full rounded-full transition-all duration-500" style="width: ${bonusProgress}%"></div>
+                            </div>
+                            <p class="text-[10px] text-slate-300 mt-1">
+                                ${canGenerateQR ? '✨ ¡Meta alcanzada! Genera tu código QR de profesor.' : 'Recicla más residuos para completar la barra (Regla: +8, +4, +2 pts).'}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- QR Generation Action if 100/100 -->
+                    ${canGenerateQR ? `
+                        <div class="mb-4 animate-bounce">
+                            <button id="btn-generate-qr" class="w-full py-3 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold rounded-xl shadow-md flex items-center justify-center space-x-2 text-sm">
+                                <i class="fa-solid fa-qrcode text-lg"></i>
+                                <span>[Generar Código QR de Intercambio]</span>
+                            </button>
+                        </div>
+                    ` : ''}
+
+                    <!-- Quick Actions Grid -->
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <button id="btn-goto-scanner" class="p-4 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-2xl flex flex-col items-center text-center transition-all group">
+                            <div class="w-12 h-12 rounded-full bg-[#0D9488] text-white flex items-center justify-center mb-2 shadow-md group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-camera text-lg"></i>
+                            </div>
+                            <span class="text-xs font-bold text-[#005F53]">Escanear Residuo (IA)</span>
+                            <span class="text-[10px] text-slate-500 mt-0.5">Gemini Vision</span>
+                        </button>
+
+                        <button id="btn-goto-map" class="p-4 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-2xl flex flex-col items-center text-center transition-all group">
+                            <div class="w-12 h-12 rounded-full bg-[#1E3A5F] text-white flex items-center justify-center mb-2 shadow-md group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-map-location-dot text-lg"></i>
+                            </div>
+                            <span class="text-xs font-bold text-[#1E3A5F]">Mapa Campus</span>
+                            <span class="text-[10px] text-slate-500 mt-0.5">Contenedores y Rutas</span>
+                        </button>
+                    </div>
+
+                    <!-- Recent Recycled History -->
+                    <div class="flex-1 flex flex-col">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wide">Actividad Reciente</h4>
+                            <span class="text-[10px] text-slate-400">Historial verificado</span>
+                        </div>
+                        <div class="space-y-2 overflow-y-auto max-h-40 pr-1">
+                            ${state.user.history.map(h => `
+                                <div class="bg-slate-50 border border-slate-100 p-2.5 rounded-xl flex items-center justify-between">
+                                    <div class="flex items-center space-x-2.5">
+                                        <div class="w-8 h-8 rounded-lg bg-emerald-100 text-[#005F53] flex items-center justify-center text-xs">
+                                            <i class="fa-solid fa-recycle"></i>
+                                        </div>
+                                        <div>
+                                            <div class="text-xs font-bold text-slate-800">${h.item}</div>
+                                            <div class="text-[10px] text-slate-500">${h.type} • ${h.date}</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-xs font-bold text-emerald-600">+${h.exp} EXP</span>
+                                        <div class="text-[10px] text-amber-600 font-medium">+${h.bonus} pts bonus</div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Bottom Navigation bar -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex justify-around text-slate-400">
+                        <button class="text-[#0D9488] flex flex-col items-center text-[10px] font-semibold">
+                            <i class="fa-solid fa-house text-base mb-0.5"></i> Home
+                        </button>
+                        <button onclick="switchScreen('scanner')" class="hover:text-[#0D9488] flex flex-col items-center text-[10px] font-medium">
+                            <i class="fa-solid fa-camera text-base mb-0.5"></i> Escáner
+                        </button>
+                        <button onclick="switchScreen('map')" class="hover:text-[#0D9488] flex flex-col items-center text-[10px] font-medium">
+                            <i class="fa-solid fa-map text-base mb-0.5"></i> Mapa
+                        </button>
+                        <button onclick="switchScreen('profile')" class="hover:text-[#0D9488] flex flex-col items-center text-[10px] font-medium">
+                            <i class="fa-solid fa-user text-base mb-0.5"></i> Perfil
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function attachStudentHomeEvents() {
+            document.getElementById('btn-goto-scanner').addEventListener('click', () => {
+                state.currentScreen = 'scanner';
+                render();
+            });
+            document.getElementById('btn-goto-map').addEventListener('click', () => {
+                state.currentScreen = 'map';
+                render();
+            });
+            document.getElementById('nav-profile').addEventListener('click', () => {
+                state.currentScreen = 'profile';
+                render();
+            });
+
+            const btnGenQR = document.getElementById('btn-generate-qr');
+            if(btnGenQR) {
+                btnGenQR.addEventListener('click', () => {
+                    showModal(`
+                        <div class="text-center">
+                            <div class="inline-block p-4 bg-white border-4 border-slate-900 rounded-2xl mb-3 shadow-inner">
+                                <!-- Simulated QR Code SVG -->
+                                <svg viewBox="0 0 150 150" class="w-36 h-36">
+                                    <path d="M10 10 h40 v40 h-40 z M20 20 v20 h20 v-20 z" fill="#000"/>
+                                    <path d="M100 10 h40 v40 h-40 z M110 20 v20 h20 v-20 z" fill="#000"/>
+                                    <path d="M10 100 h40 v40 h-40 z M20 110 v20 h20 v-20 z" fill="#000"/>
+                                    <rect x="60" y="10" width="10" height="30" fill="#000"/>
+                                    <rect x="75" y="20" width="15" height="15" fill="#000"/>
+                                    <rect x="100" y="60" width="40" height="10" fill="#000"/>
+                                    <rect x="60" y="60" width="20" height="20" fill="#000"/>
+                                    <rect x="10" y="60" width="30" height="10" fill="#000"/>
+                                    <rect x="60" y="90" width="15" height="40" fill="#000"/>
+                                    <rect x="90" y="100" width="50" height="15" fill="#000"/>
+                                    <rect x="110" y="125" width="30" height="15" fill="#000"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-sm font-bold text-slate-800">QR Cifrado Único</h3>
+                            <p class="text-[11px] text-slate-500 mb-3">Alumno: ${state.user.name} (${state.user.career})<br>Puntos a transferir: <b class="text-emerald-600">100 Pts</b></p>
+                            <p class="text-[10px] text-amber-600 bg-amber-50 p-2 rounded-lg mb-3">Muestra este código al profesor para drenar tus puntos y agregarlos a tu materia.</p>
+                            <button onclick="simulateRedeem()" class="w-full py-2.5 bg-[#0D9488] text-white rounded-xl font-medium text-xs">Simular Escaneo del Profesor</button>
+                        </div>
+                    `);
+                });
+            }
+        }
+
+        function simulateRedeem() {
+            state.user.bonusPoints = 0;
+            state.professorData.redeemedStudents.unshift({
+                id: 'REC-2026-' + Math.floor(100 + Math.random()*900),
+                name: state.user.name,
+                career: state.user.career,
+                grade: state.user.gradeGroup,
+                date: new Date().toLocaleDateString(),
+                pts: 100
+            });
+            closeModal();
+            showToast('¡100 Puntos canjeados y transferidos al profesor con éxito!');
+            render();
+        }
+
+        // --- Screen 3: Gemini AI Scanner Simulation ---
+        function renderScannerScreen() {
+            return `
+                <div class="flex flex-col h-full">
+                    <div class="flex items-center justify-between mb-3">
+                        <button onclick="switchScreen('student_home')" class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-700">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <h2 class="text-sm font-bold text-[#1E3A5F]">Escáner Inteligente Gemini AI</h2>
+                        <div class="w-9"></div>
+                    </div>
+
+                    <!-- Camera Viewport Simulation -->
+                    <div id="scanner-view" class="relative w-full h-72 bg-slate-900 rounded-2xl overflow-hidden flex items-center justify-center shadow-inner">
+                        <!-- Simulated video feed background -->
+                        <div class="absolute inset-0 opacity-40 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                        
+                        <div class="absolute inset-6 border-2 border-dashed border-emerald-400/80 rounded-xl flex items-center justify-center pointer-events-none">
+                            <div class="text-center p-4">
+                                <i class="fa-solid fa-cube text-emerald-400 text-3xl mb-2 animate-pulse"></i>
+                                <p class="text-xs text-white/90 font-medium">Apunta la cámara al residuo</p>
+                            </div>
+                        </div>
+
+                        <!-- Scanning overlay animation container -->
+                        <div id="ai-scanning-overlay" class="absolute inset-0 bg-black/70 backdrop-blur-sm hidden flex flex-col items-center justify-center text-white z-20">
+                            <div class="w-12 h-12 border-4 border-emerald-400 border-t-transparent rounded-full animate-spin mb-3"></div>
+                            <p class="text-sm font-semibold tracking-wide animate-pulse">Analizando Residuo con Gemini IA...</p>
+                            <p class="text-[11px] text-emerald-300 mt-1">Identificando material y reciclabilidad</p>
+                        </div>
+                    </div>
+
+                    <!-- Controls for capturing or uploading -->
+                    <div class="my-4 space-y-2">
+                        <button id="btn-trigger-ai" class="w-full py-3.5 bg-[#0D9488] hover:bg-[#0F766E] text-white font-semibold rounded-xl shadow-lg flex items-center justify-center space-x-2 text-sm">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>Capturar y Reconocer con IA</span>
+                        </button>
+                        <label class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-xl text-xs flex items-center justify-center space-x-2 cursor-pointer">
+                            <i class="fa-solid fa-upload"></i>
+                            <span>Subir imagen desde galería</span>
+                            <input type="file" accept="image/*" class="hidden" id="upload-image-input">
+                        </label>
+                    </div>
+
+                    <!-- AI Result Card Container (Initially hidden or showing instruction) -->
+                    <div id="ai-result-container" class="hidden bg-emerald-50 border border-emerald-200 p-3.5 rounded-xl space-y-2">
+                        <!-- Filled via JS after AI analysis -->
+                    </div>
+                </div>
+            `;
+        }
+
+        function attachScannerEvents() {
+            const triggerBtn = document.getElementById('btn-trigger-ai');
+            const overlay = document.getElementById('ai-scanning-overlay');
+            const resultContainer = document.getElementById('ai-result-container');
+
+            const runAISimulation = () => {
+                overlay.classList.remove('hidden');
+                resultContainer.classList.add('hidden');
+
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                    
+                    // Determine bonus points based on scanned count
+                    const currentCount = state.user.scannedCountToday;
+                    let bonusEarned = 0;
+                    if(currentCount === 0) bonusEarned = 8;
+                    else if(currentCount === 1) bonusEarned = 4;
+                    else if(currentCount === 2) bonusEarned = 2;
+                    else bonusEarned = 0; // subsequent only EXP
+
+                    state.user.scannedCountToday++;
+                    state.user.expPoints += 10;
+                    state.user.bonusPoints = Math.min(100, state.user.bonusPoints + bonusEarned);
+
+                    state.user.history.unshift({
+                        item: 'Botella de Plástico PET',
+                        type: 'Plástico Reciclable',
+                        exp: 10,
+                        bonus: bonusEarned,
+                        date: 'Hace un momento'
+                    });
+
+                    resultContainer.innerHTML = `
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <span class="bg-emerald-200 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">100% Reciclable</span>
+                                <h4 class="text-sm font-bold text-[#005F53] mt-1">Botella de Plástico PET</h4>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs font-bold text-emerald-600">+10 EXP</span>
+                                <div class="text-[11px] font-bold text-amber-600">+${bonusEarned} pts bonus</div>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-600">
+                            <b>Recomendación Gemini:</b> Enjuaga el envase, retira la tapa y deposítalo en el contenedor azul de plásticos del Edificio A.
+                        </p>
+                        <button onclick="switchScreen('student_home')" class="w-full py-2 bg-[#005F53] text-white text-xs font-medium rounded-lg mt-1">
+                            Aceptar y Volver al Inicio
+                        </button>
+                    `;
+                    resultContainer.classList.remove('hidden');
+                }, 2000);
+            };
+
+            triggerBtn.addEventListener('click', runAISimulation);
+            document.getElementById('upload-image-input').addEventListener('change', runAISimulation);
+        }
+
+        // --- Screen 4: Map / Campus Containers ---
+        function renderMapScreen() {
+            return `
+                <div class="flex flex-col h-full">
+                    <div class="flex items-center justify-between mb-3">
+                        <button onclick="switchScreen('student_home')" class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-700">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <h2 class="text-sm font-bold text-[#1E3A5F]">Mapa de Contenedores en Campus</h2>
+                        <div class="w-9"></div>
+                    </div>
+
+                    <!-- Interactive Map Simulation -->
+                    <div class="relative w-full h-60 bg-slate-100 border border-slate-200 rounded-2xl overflow-hidden mb-3 flex items-center justify-center">
+                        <!-- Simulated campus grid map background -->
+                        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#005F53_1.5px,transparent_1.5px)] [background-size:20px_20px]"></div>
+                        
+                        <!-- Map paths simulation -->
+                        <div class="absolute w-3/4 h-2 bg-slate-300 top-1/2 -translate-y-1/2 -rotate-12 rounded"></div>
+                        <div class="absolute w-2 h-3/4 bg-slate-300 left-1/2 -translate-x-1/2 rotate-6 rounded"></div>
+
+                        <!-- Pins -->
+                        <div class="absolute top-12 left-16 flex flex-col items-center cursor-pointer group" onclick="showRouteInfo('Edificio A - Plásticos y PET', 'Camina 30m al norte, junto a la cafetería central.')">
+                            <div class="w-8 h-8 rounded-full bg-red-500 text-white flex items-center justify-center shadow-lg animate-bounce">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </div>
+                            <span class="text-[10px] font-bold bg-white px-1.5 py-0.5 rounded shadow mt-0.5">Edif. A</span>
+                        </div>
+
+                        <div class="absolute bottom-16 right-16 flex flex-col items-center cursor-pointer group" onclick="showRouteInfo('Edificio B - Orgánicos y Papel', 'Camina 50m cruzando la plaza principal.')">
+                            <div class="w-8 h-8 rounded-full bg-[#0D9488] text-white flex items-center justify-center shadow-lg">
+                                <i class="fa-solid fa-recycle text-xs"></i>
+                            </div>
+                            <span class="text-[10px] font-bold bg-white px-1.5 py-0.5 rounded shadow mt-0.5">Edif. B</span>
+                        </div>
+
+                        <div class="absolute top-20 right-20 flex flex-col items-center cursor-pointer group" onclick="showRouteInfo('Biblioteca Central - Electrónicos y Cartón', 'A 20m de la entrada principal de biblioteca.')">
+                            <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-lg">
+                                <i class="fa-solid fa-book text-xs"></i>
+                            </div>
+                            <span class="text-[10px] font-bold bg-white px-1.5 py-0.5 rounded shadow mt-0.5">Biblioteca</span>
+                        </div>
+                    </div>
+
+                    <!-- Route Details Card -->
+                    <div id="route-card" class="bg-blue-50 border border-blue-200 p-3.5 rounded-xl space-y-1.5">
+                        <h4 class="text-xs font-bold text-[#1E3A5F] flex items-center">
+                            <i class="fa-solid fa-route text-[#0D9488] mr-1.5"></i> Contenedor Seleccionado: Edificio A
+                        </h4>
+                        <p class="text-xs text-slate-600">
+                            Instrucción: Camina 30m al norte pasando la explanada central. El contenedor inteligente está habilitado.
+                        </p>
+                    </div>
+
+                    <div class="mt-auto pt-3">
+                        <button onclick="switchScreen('student_home')" class="w-full py-3 bg-[#005F53] text-white text-xs font-medium rounded-xl">
+                            Volver al Inicio
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showRouteInfo(title, instruction) {
+            const card = document.getElementById('route-card');
+            if(card) {
+                card.innerHTML = `
+                    <h4 class="text-xs font-bold text-[#1E3A5F] flex items-center">
+                        <i class="fa-solid fa-route text-[#0D9488] mr-1.5"></i> ${title}
+                    </h4>
+                    <p class="text-xs text-slate-600">Instrucción: ${instruction}</p>
+                `;
+            }
+        }
+
+        // --- Screen 5: Professor Dashboard ---
+        function renderProfessorHomeScreen() {
+            return `
+                <div class="flex flex-col h-full">
+                    <!-- Professor Header -->
+                    <div class="flex items-center justify-between pt-1 mb-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-11 h-11 rounded-full bg-blue-100 text-[#1E3A5F] flex items-center justify-center font-bold text-lg border-2 border-[#1E3A5F]">
+                                ${state.user.name.charAt(0)}
+                            </div>
+                            <div>
+                                <h2 class="text-xs text-slate-500 font-medium">Panel Docente</h2>
+                                <h3 class="text-sm font-bold text-[#1E3A5F]">${state.user.name}</h3>
+                            </div>
+                        </div>
+                        <button onclick="logout()" class="w-9 h-9 rounded-full bg-red-50 text-red-600 flex items-center justify-center hover:bg-red-100" title="Cerrar Sesión">
+                            <i class="fa-solid fa-right-from-bracket text-sm"></i>
+                        </button>
+                    </div>
+
+                    <!-- Professor Stats Bar -->
+                    <div class="bg-gradient-to-r from-[#1E3A5F] to-[#005F53] text-white p-3.5 rounded-2xl shadow-md mb-3 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-wider text-blue-200">Departamento</span>
+                            <div class="text-xs font-bold">${state.professorData.department}</div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[10px] uppercase tracking-wider text-emerald-300">Alumnos Canjeados</span>
+                            <div class="text-lg font-black">${state.professorData.redeemedStudents.length}</div>
+                        </div>
+                    </div>
+
+                    <!-- QR Scanner trigger for Professor -->
+                    <button id="btn-prof-scan" class="w-full py-3.5 bg-[#0D9488] hover:bg-[#0F766E] text-white font-bold rounded-xl shadow-md flex items-center justify-center space-x-2 text-sm mb-3">
+                        <i class="fa-solid fa-qrcode text-lg"></i>
+                        <span>[Escanear QR de Alumno]</span>
+                    </button>
+
+                    <!-- Student List / Table -->
+                    <div class="flex-1 flex flex-col">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wide">Registro de Puntos Otorgados</h4>
+                            <input type="text" id="prof-search" placeholder="Buscar alumno..." class="px-2 py-1 bg-slate-100 border border-slate-200 rounded-lg text-xs w-32 focus:outline-none focus:border-[#0D9488]">
+                        </div>
+
+                        <div id="student-list-container" class="space-y-2 overflow-y-auto max-h-56 pr-1">
+                            ${state.professorData.redeemedStudents.map(s => `
+                                <div class="bg-slate-50 border border-slate-100 p-2.5 rounded-xl flex items-center justify-between">
+                                    <div>
+                                        <div class="text-xs font-bold text-slate-800">${s.name}</div>
+                                        <div class="text-[10px] text-slate-500">${s.career} • ${s.grade} • ${s.date}</div>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-xs font-bold text-emerald-600">+${s.pts} Pts</span>
+                                        <div class="text-[9px] text-slate-400">${s.id}</div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function attachProfessorHomeEvents() {
+            document.getElementById('btn-prof-scan').addEventListener('click', () => {
+                showModal(`
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-slate-900 rounded-2xl mx-auto mb-3 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-x-0 h-0.5 bg-emerald-400 animate-pulse"></div>
+                            <i class="fa-solid fa-camera text-emerald-400 text-2xl"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-800">Cámara Activa para Lector QR</h3>
+                        <p class="text-[11px] text-slate-500 mb-4">Apunta al código QR generado en el perfil del alumno para registrar sus 100 puntos en la materia.</p>
+                        
+                        <button onclick="simulateSuccessfulScan()" class="w-full py-2.5 bg-[#0D9488] text-white rounded-xl font-medium text-xs mb-2">
+                            Simular Escaneo Exitoso
+                        </button>
+                        <button onclick="closeModal()" class="w-full py-2 bg-slate-100 text-slate-700 rounded-xl font-medium text-xs">Cancelar</button>
+                    </div>
+                `);
+            });
+
+            document.getElementById('prof-search').addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                const filtered = state.professorData.redeemedStudents.filter(s => s.name.toLowerCase().includes(query) || s.career.toLowerCase().includes(query));
+                const container = document.getElementById('student-list-container');
+                container.innerHTML = filtered.map(s => `
+                    <div class="bg-slate-50 border border-slate-100 p-2.5 rounded-xl flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-slate-800">${s.name}</div>
+                            <div class="text-[10px] text-slate-500">${s.career} • ${s.grade} • ${s.date}</div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-bold text-emerald-600">+${s.pts} Pts</span>
+                            <div class="text-[9px] text-slate-400">${s.id}</div>
+                        </div>
+                    </div>
+                `).join('');
+            });
+        }
+
+        function simulateSuccessfulScan() {
+            closeModal();
+            showToast('¡100 Puntos de Clase otorgados e historiales actualizados!');
+            render();
+        }
+
+        // --- Screen: Profile ---
+        function renderProfileScreen() {
+            return `
+                <div class="flex flex-col h-full">
+                    <div class="flex items-center justify-between mb-3">
+                        <button onclick="switchScreen('student_home')" class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-700">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <h2 class="text-sm font-bold text-[#1E3A5F]">Perfil de Alumno</h2>
+                        <button onclick="logout()" class="w-9 h-9 rounded-full bg-red-50 text-red-600 flex items-center justify-center" title="Salir">
+                            <i class="fa-solid fa-right-from-bracket text-sm"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col items-center mb-4">
+                        <div class="w-20 h-20 rounded-full bg-emerald-100 text-[#005F53] flex items-center justify-center font-bold text-2xl border-4 border-[#0D9488] shadow-md mb-2">
+                            ${state.user.name.charAt(0)}
+                        </div>
+                        <h3 class="text-base font-bold text-slate-800">${state.user.name}</h3>
+                        <p class="text-xs text-slate-500">${state.user.career}</p>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-2xl space-y-2 mb-4 text-xs">
+                        <div class="flex justify-between py-1 border-b border-slate-200">
+                            <span class="text-slate-500 font-medium">Grado y Grupo:</span>
+                            <span class="font-bold text-slate-800">${state.user.gradeGroup}</span>
+                        </div>
+                        <div class="flex justify-between py-1 border-b border-slate-200">
+                            <span class="text-slate-500 font-medium">Puntos EXP Totales:</span>
+                            <span class="font-bold text-emerald-600">${state.user.expPoints} EXP</span>
+                        </div>
+                        <div class="flex justify-between py-1">
+                            <span class="text-slate-500 font-medium">Bonus de Clase Actual:</span>
+                            <span class="font-bold text-amber-600">${state.user.bonusPoints} / 100 pts</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto">
+                        <button onclick="switchScreen('student_home')" class="w-full py-3 bg-[#005F53] text-white text-xs font-medium rounded-xl">
+                            Volver al Inicio
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function attachProfileEvents() {}
+
+        // --- Global Helpers ---
+        function switchScreen(screenName) {
+            state.currentScreen = screenName;
+            render();
+        }
+
+        function logout() {
+            state.currentScreen = 'login';
+            showToast('Sesión cerrada correctamente');
+            render();
+        }
+
+        function showToast(message) {
+            const existing = document.getElementById('toast-msg');
+            if(existing) existing.remove();
+
+            const toast = document.createElement('div');
+            toast.id = 'toast-msg';
+            toast.className = 'absolute top-12 left-1/2 -translate-x-1/2 bg-slate-900/90 backdrop-blur text-white text-xs px-4 py-2 rounded-xl shadow-xl z-50 transition-all animate-bounce';
+            toast.innerText = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 2500);
+        }
+
+        function showModal(htmlContent) {
+            const container = document.getElementById('modal-container');
+            const content = document.getElementById('modal-content');
+            content.innerHTML = htmlContent;
+            container.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const container = document.getElementById('modal-container');
+            const content = document.getElementById('modal-content');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                container.classList.add('hidden');
+            }, 200);
+        }
+
+        // Initialize App on load
+        window.onload = function() {
+            render();
+        };
+    </script>
+</body>
+</html>
