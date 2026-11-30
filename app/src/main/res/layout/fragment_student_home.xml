@@ -78,6 +78,7 @@
                 android:background="@drawable/bg_card_gradient_student"
                 android:clipChildren="true"
                 android:clipToOutline="true"
+            tools:targetApi="31"
                 android:elevation="6dp">
 
                 <View
@@ -254,7 +255,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="@string/home_action_scan_sub"
-                        android:textSize="10sp" />
+                        android:textSize="11sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -296,7 +297,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="@string/home_action_map_sub"
-                        android:textSize="10sp" />
+                        android:textSize="11sp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -321,7 +322,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/home_verified_history"
                     android:textColor="@color/slate_400"
-                    android:textSize="10sp" />
+                    android:textSize="11sp" />
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView

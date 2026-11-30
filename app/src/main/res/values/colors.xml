@@ -11,7 +11,6 @@
 
     <!-- Neutros (escala slate) -->
     <color name="white">#FFFFFF</color>
-    <color name="black">#000000</color>
     <color name="slate_50">#F8FAFC</color>
     <color name="slate_100">#F1F5F9</color>
     <color name="slate_200">#E2E8F0</color>
@@ -23,7 +22,6 @@
     <color name="slate_800">#1E293B</color>
     <color name="slate_900">#0F172A</color>
     <color name="toast_bg">#E60F172A</color>
-    <color name="scrim">#99000000</color>
     <color name="overlay_dark">#B3000000</color>
 
     <!-- Acentos -->
@@ -45,7 +43,6 @@
     <color name="red_50">#FEF2F2</color>
     <color name="red_500">#EF4444</color>
     <color name="red_600">#DC2626</color>
-    <color name="gray_400">#9CA3AF</color>
 
     <!-- Blancos translúcidos para tarjetas con degradado -->
     <color name="white_10">#1AFFFFFF</color>

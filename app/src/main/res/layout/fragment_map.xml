@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -28,7 +29,8 @@
                 android:layout_height="240dp"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/bg_map"
-                android:clipToOutline="true">
+                android:clipToOutline="true"
+            tools:targetApi="31">
 
                 <com.reciclash.app.ui.common.DotGridView
                     android:layout_width="0dp"
@@ -81,8 +83,8 @@
                     layout="@layout/view_map_pin"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="60dp"
-                    android:layout_marginBottom="60dp"
+                    android:layout_marginEnd="40dp"
+                    android:layout_marginBottom="28dp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent" />
 
@@ -110,7 +112,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    tools:ignore="UseCompoundDrawables">
 
                     <ImageView
                         android:layout_width="16dp"

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="es">
     <string name="app_name">RECICLASH</string>
     <string name="app_slogan">¡Reciclar es ganar!</string>
     <string name="cd_logo">Logo de RECICLASH</string>
@@ -55,7 +55,7 @@
     <string name="home_bonus_hint">Recicla más residuos para completar la barra (Regla: +8, +4, +2 pts).</string>
     <string name="home_generate_qr">Generar Código QR de Intercambio</string>
     <string name="home_action_scan">Escanear Residuo (IA)</string>
-    <string name="home_action_scan_sub">Gemini Vision</string>
+    <string name="home_action_scan_sub" tools:ignore="Typos">Gemini Vision</string>
     <string name="home_action_map">Mapa Campus</string>
     <string name="home_action_map_sub">Contenedores y Rutas</string>
     <string name="home_recent_activity">Actividad Reciente</string>
@@ -82,7 +82,7 @@
     <!-- Escáner -->
     <string name="scanner_title">Escáner Inteligente Gemini AI</string>
     <string name="scanner_aim">Apunta la cámara al residuo</string>
-    <string name="scanner_analyzing">Analizando Residuo con Gemini IA...</string>
+    <string name="scanner_analyzing">Analizando Residuo con Gemini IA…</string>
     <string name="scanner_analyzing_sub">Identificando material y reciclabilidad</string>
     <string name="scanner_capture">Capturar y Reconocer con IA</string>
     <string name="scanner_upload">Subir imagen desde galería</string>
@@ -113,7 +113,7 @@
     <string name="prof_redeemed_count">Alumnos Canjeados</string>
     <string name="prof_scan_qr">Escanear QR de Alumno</string>
     <string name="prof_points_log">Registro de Puntos Otorgados</string>
-    <string name="prof_search_hint">Buscar alumno...</string>
+    <string name="prof_search_hint">Buscar alumno…</string>
     <string name="prof_student_meta">%1$s • %2$s • %3$s</string>
     <string name="prof_points">+%1$d Pts</string>
     <string name="prof_camera_title">Cámara Activa para Lector QR</string>

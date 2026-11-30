@@ -17,8 +17,9 @@
         <item name="colorOnSurfaceVariant">@color/slate_500</item>
         <item name="colorControlNormal">@color/slate_400</item>
 
+        <!-- Solo android:fontFamily: si el tema definiera también app:fontFamily, AppCompat lo
+             priorizaría sobre el peso (Bold, SemiBold...) que indica cada estilo de texto. -->
         <item name="android:fontFamily">@font/inter</item>
-        <item name="fontFamily">@font/inter</item>
 
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowBackground">@color/white</item>

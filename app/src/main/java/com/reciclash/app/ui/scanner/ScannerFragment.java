@@ -62,8 +62,12 @@ public class ScannerFragment extends Fragment {
         binding.uploadButton.setOnClickListener(v -> pickImage.launch("image/*"));
         binding.acceptButton.setOnClickListener(v -> UiUtils.goToStudentHome(this));
 
-        viewModel.isAnalyzing().observe(getViewLifecycleOwner(), analyzing ->
-                binding.analyzingOverlay.setVisibility(Boolean.TRUE.equals(analyzing) ? View.VISIBLE : View.GONE));
+        viewModel.isAnalyzing().observe(getViewLifecycleOwner(), analyzing -> {
+            boolean busy = Boolean.TRUE.equals(analyzing);
+            binding.analyzingOverlay.setVisibility(busy ? View.VISIBLE : View.GONE);
+            // En el HTML la capa desenfocaba el visor; aquí se oculta el marco para que no se transparente
+            binding.aimFrame.setVisibility(busy ? View.INVISIBLE : View.VISIBLE);
+        });
         viewModel.getResult().observe(getViewLifecycleOwner(), this::renderResult);
     }
 

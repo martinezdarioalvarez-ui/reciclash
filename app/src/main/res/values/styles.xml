@@ -70,13 +70,6 @@
         <item name="android:fontFamily">@font/inter_bold</item>
         <item name="rippleColor">@color/amber_600</item>
     </style>
-    <style name="Widget.Reciclash.Button.Neutral">
-        <item name="backgroundTint">@color/slate_100</item>
-        <item name="android:textColor">@color/slate_700</item>
-        <item name="iconTint">@color/slate_700</item>
-        <item name="android:fontFamily">@font/inter_medium</item>
-        <item name="rippleColor">@color/slate_200</item>
-    </style>
     <!-- Variante compacta (botones dentro de tarjetas y diálogos) -->
     <style name="Widget.Reciclash.Button.Small">
         <item name="android:minHeight">44dp</item>

@@ -24,7 +24,8 @@
             android:layout_height="288dp"
             android:layout_marginTop="12dp"
             android:background="@drawable/bg_scanner_view"
-            android:clipToOutline="true">
+            android:clipToOutline="true"
+            tools:targetApi="31">
 
             <com.reciclash.app.ui.common.DotGridView
                 android:layout_width="match_parent"
@@ -35,6 +36,7 @@
                 app:dotSpacing="16dp" />
 
             <LinearLayout
+                android:id="@+id/aimFrame"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_margin="24dp"
@@ -142,6 +144,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:baselineAligned="false"
                 android:orientation="horizontal">
 
                 <LinearLayout
@@ -159,7 +162,7 @@
                         android:paddingVertical="2dp"
                         android:text="@string/scanner_badge"
                         android:textColor="@color/emerald_800"
-                        android:textSize="10sp" />
+                        android:textSize="11sp" />
 
                     <TextView
                         android:id="@+id/resultItem"
