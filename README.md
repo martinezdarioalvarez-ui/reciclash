@@ -1,43 +1,63 @@
 # RECICLASH — ¡Reciclar es ganar!
 
-App Android nativa en **Java** que reproduce la simulación HTML original
-(`docs/referencia/reciclash_mobile_app_simulation.html`).
+App Android nativa en **Java** para registrar residuos reciclados. Cada usuario tiene su cuenta,
+sus escaneos (con foto) y su progreso guardados en **Supabase**.
 
 ## Requisitos
 - Android Studio 2026.2 o superior (JDK incluido)
 - compileSdk / targetSdk 37 · minSdk 24
 - AGP 9.5.3 · Gradle 9.9.3 (wrapper incluido)
+- Un proyecto de Supabase → ver **[docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md)**
 
-Abrir la carpeta del proyecto en Android Studio y ejecutar la configuración `app`.
+## Puesta en marcha
+1. Configura Supabase y corre la migración `supabase/migrations/001_init.sql` (guía paso a paso en `docs/SUPABASE_SETUP.md`).
+2. Copia `.env.example` como `.env` y llena `SUPABASE_URL` y `SUPABASE_ANON_KEY`.
+3. Abre el proyecto en Android Studio, sincroniza Gradle y ejecuta `app`.
+
 Desde terminal: `gradlew assembleDebug` (APK) y `gradlew testDebugUnitTest` (pruebas).
+Si falta el `.env`, la app arranca y muestra "Falta configurar Supabase".
 
 ## Arquitectura
 MVVM con ViewModel + LiveData, UI en XML con ViewBinding y Navigation Component (una sola Activity).
+Las pantallas nunca llaman a Supabase directamente: pasan por la capa de servicios.
 
 ```
 com.reciclash.app
-├── MainActivity            Activity única + aviso flotante (toast)
-├── model/                  User, HistoryItem, RedeemedStudent, ProfessorData, ScanResult, ContainerPoint, Role
-├── data/                   ReciclashRepository (estado en memoria con los datos de la simulación)
-├── domain/                 BonusCalculator (regla de bonus +8 / +4 / +2 / 0, tope 100)
+├── ReciclashApp            inicializa la conexión con Supabase
+├── MainActivity            Activity única, aviso flotante y vigilancia de la sesión
+├── data/
+│   ├── remote/             SupabaseClient (HTTP: Auth, base de datos, Storage), SessionStore, ApiException
+│   ├── service/            AuthService, ProfileService, ScanService
+│   └── CampusContainers    contenido fijo del mapa del campus
+├── domain/                 AuthValidator (reglas de los formularios)
+├── model/                  Profile, Scan, Progress, Material, Role, ContainerPoint, RedeemedStudent
+├── util/                   AppExecutors, ImageCompressor, DateFormatter
 └── ui/
-    ├── SessionViewModel    estado global compartido (usuario y canjes)
-    ├── auth/               Login, Registro, Aviso de privacidad
-    ├── student/            Inicio del alumno, historial, diálogo QR
-    ├── scanner/            Escáner "Gemini IA" simulado
-    ├── map/                Mapa de contenedores del campus
-    ├── profile/            Perfil del alumno
-    ├── professor/          Panel docente, lista de canjes, lector QR simulado
-    └── common/             utilidades, diálogo base, fondo de puntos
+    ├── SessionViewModel    perfil, progreso e historial del usuario con sesión
+    ├── start/              pantalla de arranque (protege las rutas)
+    ├── auth/               login, registro, aviso de privacidad
+    ├── student/            inicio del alumno, historial, aviso de canje
+    ├── scanner/            registro de residuos con foto
+    ├── map/                mapa de contenedores del campus
+    ├── profile/            perfil y estadísticas por material
+    ├── professor/          panel docente
+    └── common/             UiState, mensajes de error, utilidades
 ```
 
-## Alcance (igual que la simulación original)
-- Todo es **simulado y en memoria**: no hay backend, base de datos, cámara ni IA reales.
-  Al cerrar la app los datos vuelven a sus valores iniciales.
-- Se conservan a propósito los comportamientos de la simulación, por ejemplo:
-  - el bonus empieza en 64 y el contador de escaneos en 2, así que la barra no llega a 100
-    y el botón de QR no aparece en uso normal;
-  - el panel del profesor muestra el nombre del usuario de la sesión ("Carlos Mendoza");
-  - "Simular Escaneo Exitoso" del profesor solo muestra el aviso, no agrega alumnos;
-  - el usuario escrito en el login solo aparece en el mensaje de bienvenida;
-  - el registro no guarda los datos capturados.
+## Base de datos (resumen)
+| Objeto | Para qué sirve |
+|---|---|
+| `profiles` | Datos del usuario (se crean solos al registrarse) |
+| `scans` | Cada residuo registrado, con su foto y los puntos que asignó el servidor |
+| `user_progress` (vista) | Total de escaneos, puntos, nivel, puntos al siguiente nivel, bonus y escaneos por material |
+| `material_points` | **Editable**: puntos por pieza de cada material |
+| `levels` | **Editable**: puntos mínimos de cada nivel |
+| `daily_bonus_rules`, `app_settings` | **Editable**: bonus diario (+8/+4/+2), meta del bonus y zona horaria |
+| Bucket `scan-images` | Fotos privadas, una carpeta por usuario |
+
+Row Level Security está activo en todo: cada usuario solo lee y escribe lo suyo.
+
+## Pendiente para una fase siguiente
+- Canje de puntos con QR entre alumno y profesor (tabla `redemptions` y permisos de profesor).
+  Hoy el botón de QR y el panel docente informan que llegará en una próxima versión.
+- Verificar el rol de profesor (hoy cualquiera puede registrarse como profesor).

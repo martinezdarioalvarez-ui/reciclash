@@ -12,7 +12,7 @@
         app:defaultNavHost="true"
         app:navGraph="@navigation/nav_graph" />
 
-    <!-- Aviso flotante superior (equivalente al "toast" de la simulación HTML) -->
+    <!-- Aviso flotante superior -->
     <TextView
         android:id="@+id/messageView"
         style="@style/Text.Medium"

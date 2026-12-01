@@ -2,6 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/scroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
@@ -18,10 +19,10 @@
             android:id="@+id/header"
             layout="@layout/view_screen_header" />
 
-        <!-- Visor de cámara simulado -->
+        <!-- Visor: muestra la foto tomada o, si aún no hay, la guía para tomarla -->
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="288dp"
+            android:layout_height="260dp"
             android:layout_marginTop="12dp"
             android:background="@drawable/bg_scanner_view"
             android:clipToOutline="true"
@@ -62,9 +63,17 @@
                     android:textSize="12sp" />
             </LinearLayout>
 
-            <!-- Capa "Analizando con Gemini IA..." -->
+            <ImageView
+                android:id="@+id/photoPreview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/cd_scan_photo"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
+            <!-- Capa "Registrando residuo…" mientras se sube la foto y se guarda -->
             <LinearLayout
-                android:id="@+id/analyzingOverlay"
+                android:id="@+id/savingOverlay"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@drawable/bg_scan_overlay"
@@ -84,13 +93,12 @@
                     app:trackThickness="4dp" />
 
                 <TextView
-                    android:id="@+id/analyzingTitle"
+                    android:id="@+id/savingTitle"
                     style="@style/Text.SemiBold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:letterSpacing="0.02"
-                    android:text="@string/scanner_analyzing"
+                    android:text="@string/scanner_saving"
                     android:textColor="@color/white"
                     android:textSize="14sp" />
 
@@ -99,21 +107,21 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="@string/scanner_analyzing_sub"
+                    android:text="@string/scanner_saving_sub"
                     android:textColor="@color/emerald_300"
                     android:textSize="11sp" />
             </LinearLayout>
         </FrameLayout>
 
-        <!-- Controles de captura -->
+        <!-- Foto: cámara o galería -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/captureButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="@string/scanner_capture"
+            android:text="@string/scanner_take_photo"
             android:textSize="14sp"
-            app:icon="@drawable/ic_auto_awesome"
+            app:icon="@drawable/ic_camera"
             app:iconGravity="textStart" />
 
         <com.google.android.material.button.MaterialButton
@@ -129,7 +137,158 @@
             app:iconSize="16dp"
             app:iconTint="@color/slate_700" />
 
-        <!-- Tarjeta de resultado de la IA -->
+        <!-- Formulario del residuo -->
+        <LinearLayout
+            android:id="@+id/formSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Text.FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/scanner_material_label" />
+
+            <include
+                android:id="@+id/materialsState"
+                layout="@layout/view_state" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/materialChips"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:chipSpacingHorizontal="8dp"
+                app:selectionRequired="false"
+                app:singleSelection="true" />
+
+            <TextView
+                style="@style/Text.FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/scanner_description_label" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/descriptionLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:counterEnabled="true"
+                app:counterMaxLength="120">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/descriptionInput"
+                    style="@style/Widget.Reciclash.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/scanner_description_hint"
+                    android:inputType="textCapSentences"
+                    android:maxLength="120" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Text.FieldLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/scanner_quantity_label" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/quantityLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/quantityInput"
+                            style="@style/Widget.Reciclash.EditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:importantForAutofill="no"
+                            android:inputType="number"
+                            android:maxLength="2" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Text.FieldLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/scanner_weight_label" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/weightLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/weightInput"
+                            style="@style/Widget.Reciclash.EditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:importantForAutofill="no"
+                            android:inputType="numberDecimal"
+                            android:maxLength="7" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/pointsPreview"
+                style="@style/Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/emerald_600"
+                android:textSize="13sp"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <TextView
+                android:id="@+id/formError"
+                style="@style/Text.Medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:accessibilityLiveRegion="polite"
+                android:textColor="@color/red_600"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/submitButton"
+                style="@style/Widget.Reciclash.Button.Dark"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/scanner_submit"
+                android:textSize="14sp"
+                app:icon="@drawable/ic_recycling"
+                app:iconGravity="textStart" />
+        </LinearLayout>
+
+        <!-- Tarjeta de resultado -->
         <LinearLayout
             android:id="@+id/resultCard"
             android:layout_width="match_parent"
@@ -154,13 +313,13 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/resultBadge"
                         style="@style/Text.Bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:background="@drawable/bg_badge_emerald"
                         android:paddingHorizontal="8dp"
                         android:paddingVertical="2dp"
-                        android:text="@string/scanner_badge"
                         android:textColor="@color/emerald_800"
                         android:textSize="11sp" />
 
@@ -171,8 +330,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:textColor="@color/dark_green"
-                        android:textSize="14sp"
-                        tools:text="Botella de Plástico PET" />
+                        android:textSize="14sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -187,8 +345,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textColor="@color/emerald_600"
-                        android:textSize="12sp"
-                        tools:text="+10 EXP" />
+                        android:textSize="12sp" />
 
                     <TextView
                         android:id="@+id/resultBonus"
@@ -197,8 +354,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:textColor="@color/amber_600"
-                        android:textSize="11sp"
-                        tools:text="+2 pts bonus" />
+                        android:textSize="11sp" />
                 </LinearLayout>
             </LinearLayout>
 

@@ -2,6 +2,20 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
+// --- Credenciales de Supabase ---
+// Se leen del archivo .env en la raíz del proyecto (no se sube a git) o de variables de
+// entorno del sistema. Android no lee archivos .env al ejecutarse, así que Gradle copia
+// los valores a la clase BuildConfig durante la compilación.
+def envProps = new Properties()
+def envFile = rootProject.file('.env')
+if (envFile.exists()) {
+    envFile.withReader('UTF-8') { reader -> envProps.load(reader) }
+}
+def envValue = { String key ->
+    def value = System.getenv(key) ?: envProps.getProperty(key, '')
+    return value.trim().replaceAll('^"|"$', '')
+}
+
 android {
     namespace = 'com.reciclash.app'
     compileSdk = 37
@@ -14,6 +28,11 @@ android {
         versionName = '1.0'
 
         testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
+
+        // Solo la URL y la anon/publishable key: son públicas por diseño y la seguridad
+        // la da Row Level Security. La service_role key NUNCA debe ir en la app.
+        buildConfigField 'String', 'SUPABASE_URL', "\"${envValue('SUPABASE_URL')}\""
+        buildConfigField 'String', 'SUPABASE_ANON_KEY', "\"${envValue('SUPABASE_ANON_KEY')}\""
     }
 
     buildTypes {
@@ -30,6 +49,7 @@ android {
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 
     testOptions {
@@ -48,6 +68,13 @@ dependencies {
     implementation libs.navigation.ui
     implementation libs.recyclerview
 
+    // Conexión con Supabase (APIs HTTP oficiales de Auth, base de datos y Storage)
+    implementation libs.okhttp
+    implementation libs.gson
+    // Orientación correcta de las fotos antes de subirlas
+    implementation libs.exifinterface
+
     testImplementation libs.junit
     testImplementation libs.arch.core.testing
+    testImplementation libs.okhttp.mockwebserver
 }

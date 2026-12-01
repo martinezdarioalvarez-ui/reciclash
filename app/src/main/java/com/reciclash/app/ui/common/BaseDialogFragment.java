@@ -10,8 +10,8 @@ import androidx.fragment.app.DialogFragment;
 import com.reciclash.app.R;
 
 /**
- * Base de los diálogos (los "modales" de la simulación HTML): tarjeta blanca redondeada,
- * fondo oscurecido y animación de escala. Como en el HTML, tocar fuera no los cierra.
+ * Base de los diálogos de la app: tarjeta blanca redondeada,
+ * fondo oscurecido y animación de escala. Tocar fuera no los cierra.
  */
 public abstract class BaseDialogFragment extends DialogFragment {
 

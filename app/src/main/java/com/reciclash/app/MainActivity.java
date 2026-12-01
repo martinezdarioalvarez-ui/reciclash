@@ -11,13 +11,19 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
+import androidx.navigation.NavDestination;
+import androidx.navigation.fragment.NavHostFragment;
 
+import com.reciclash.app.data.service.AuthService;
 import com.reciclash.app.databinding.ActivityMainBinding;
+import com.reciclash.app.ui.SessionViewModel;
 import com.reciclash.app.ui.common.MessageHost;
 
 /**
- * Única Activity de la app. Aloja el NavHostFragment con todas las pantallas y
- * el aviso flotante superior que reemplaza al "toast" de la simulación HTML.
+ * Única Activity de la app. Aloja el NavHostFragment con todas las pantallas, el aviso
+ * flotante superior y la vigilancia de la sesión (si vence, regresa al login).
  */
 public class MainActivity extends AppCompatActivity implements MessageHost {
 
@@ -42,6 +48,21 @@ public class MainActivity extends AppCompatActivity implements MessageHost {
             Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
             v.setPadding(bars.left, bars.top, bars.right, Math.max(bars.bottom, ime.bottom));
             return WindowInsetsCompat.CONSUMED;
+        });
+
+        // Ruta protegida: si la sesión vence y no se puede renovar, se vuelve al login
+        AuthService auth = AuthService.get();
+        auth.sessionExpiredEvents().observe(this, expired -> {
+            if (!Boolean.TRUE.equals(expired)) return;
+            auth.acknowledgeSessionExpired();
+            NavController nav = ((NavHostFragment) binding.navHost.getFragment()).getNavController();
+            NavDestination current = nav.getCurrentDestination();
+            if (current != null && current.getId() != R.id.loginFragment
+                    && current.getId() != R.id.registerFragment) {
+                new ViewModelProvider(this).get(SessionViewModel.class).signOut();
+                showMessage(getString(R.string.error_session_expired));
+                nav.navigate(R.id.action_global_login);
+            }
         });
     }
 

@@ -18,7 +18,7 @@ import com.reciclash.app.databinding.ViewMapPinBinding;
 import com.reciclash.app.model.ContainerPoint;
 import com.reciclash.app.ui.common.UiUtils;
 
-/** Pantalla 4: mapa simulado de contenedores del campus con la ruta al contenedor elegido. */
+/** Mapa ilustrado de contenedores del campus con la ruta al contenedor elegido. */
 public class MapFragment extends Fragment {
 
     private FragmentMapBinding binding;
@@ -34,6 +34,7 @@ public class MapFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        if (!UiUtils.ensureSession(this)) return; // ruta protegida
         viewModel = new ViewModelProvider(this).get(MapViewModel.class);
 
         binding.header.headerTitle.setText(R.string.map_title);

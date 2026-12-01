@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso de canje: el canje real con QR llegará en una fase posterior -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -8,19 +10,14 @@
     android:orientation="vertical"
     android:padding="24dp">
 
-    <!-- QR simulado -->
-    <FrameLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:background="@drawable/bg_qr_frame"
-        android:padding="16dp">
-
-        <ImageView
-            android:layout_width="144dp"
-            android:layout_height="144dp"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ic_qr_simulated" />
-    </FrameLayout>
+    <ImageView
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:background="@drawable/bg_circle_emerald_light"
+        android:importantForAccessibility="no"
+        android:padding="16dp"
+        android:src="@drawable/ic_qr_code"
+        app:tint="@color/dark_green" />
 
     <TextView
         style="@style/Text.Bold"
@@ -28,38 +25,26 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:text="@string/qr_title"
-        android:textSize="15sp" />
+        android:textSize="16sp" />
 
     <TextView
-        android:id="@+id/studentInfo"
-        style="@style/Text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:gravity="center"
-        android:lineSpacingMultiplier="1.25"
-        android:textColor="@color/slate_500"
-        android:textSize="12sp"
-        tools:text="Alumno: Carlos Mendoza (Ingeniería en Sistemas)\nPuntos a transferir: 100 Pts" />
-
-    <TextView
+        android:id="@+id/message"
         style="@style/Text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:background="@drawable/bg_note_amber"
+        android:layout_marginTop="8dp"
         android:gravity="center"
-        android:padding="8dp"
-        android:text="@string/qr_note"
-        android:textColor="@color/amber_600"
-        android:textSize="11sp" />
+        android:lineSpacingMultiplier="1.25"
+        android:textColor="@color/slate_600"
+        android:textSize="13sp"
+        tools:text="@string/qr_coming_soon" />
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/simulateButton"
+        android:id="@+id/okButton"
         style="@style/Widget.Reciclash.Button.Small"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="@string/qr_simulate" />
+        android:layout_marginTop="16dp"
+        android:text="@string/ok" />
 
 </LinearLayout>

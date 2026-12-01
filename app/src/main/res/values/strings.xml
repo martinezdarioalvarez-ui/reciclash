@@ -7,25 +7,54 @@
     <string name="cd_logout">Cerrar Sesión</string>
     <string name="cd_logout_short">Salir</string>
     <string name="cd_profile">Perfil</string>
+    <string name="cd_scan_photo">Foto del residuo</string>
 
     <!-- Roles -->
     <string name="role_student">Alumno</string>
     <string name="role_professor">Profesor</string>
 
+    <!-- Estados generales -->
+    <string name="retry">Reintentar</string>
+    <string name="loading">Cargando…</string>
+    <string name="ok">Entendido</string>
+    <string name="no_value">—</string>
+
+    <!-- Errores (validación de formularios) -->
+    <string name="error_required">Completa este campo.</string>
+    <string name="error_email">Introduce un correo electrónico válido.</string>
+    <string name="error_username_format">Usa de 3 a 20 caracteres: minúsculas, números, guion bajo o punto.</string>
+    <string name="error_weak_password_local">Mínimo 8 caracteres, con al menos una letra y un número.</string>
+
+    <!-- Errores (servidor) -->
+    <string name="error_network">Sin conexión. Revisa tu internet e inténtalo de nuevo.</string>
+    <string name="error_not_configured">Falta configurar Supabase: llena el archivo .env y vuelve a compilar la app.</string>
+    <string name="error_session_expired">Tu sesión expiró. Inicia sesión de nuevo.</string>
+    <string name="error_username_taken">Ese nombre de usuario ya está en uso. Elige otro.</string>
+    <string name="error_profile_missing">No encontramos tu perfil. Cierra sesión e inténtalo de nuevo.</string>
+    <string name="error_email_taken">Este correo ya está registrado. Inicia sesión o usa otro correo.</string>
+    <string name="error_weak_password">La contraseña es demasiado débil. Usa al menos 8 caracteres con letras y números.</string>
+    <string name="error_invalid_credentials">Correo o contraseña incorrectos.</string>
+    <string name="error_email_not_confirmed">Confirma tu correo antes de iniciar sesión (revisa tu bandeja de entrada).</string>
+    <string name="error_rate_limit">Demasiados intentos. Espera un momento y vuelve a intentarlo.</string>
+    <string name="error_signup_disabled">El registro está desactivado en este momento.</string>
+    <string name="error_signup_profile">No se pudo crear tu perfil. Prueba con otro nombre de usuario.</string>
+    <string name="error_forbidden">No tienes permiso para hacer esto.</string>
+    <string name="error_server">El servidor no respondió correctamente. Inténtalo más tarde.</string>
+    <string name="error_unexpected">Ocurrió un error inesperado. Inténtalo de nuevo.</string>
+    <string name="error_image">No se pudo leer la foto. Toma otra o elige otra imagen.</string>
+
     <!-- Login -->
-    <string name="login_user_hint">Usuario o Correo</string>
+    <string name="login_email_hint">Correo electrónico</string>
     <string name="login_password_hint">Contraseña</string>
-    <string name="login_role_label">Seleccionar rol simulado:</string>
     <string name="login_submit">Ingresar</string>
+    <string name="login_submitting">Ingresando…</string>
     <string name="login_create_account">Crear cuenta</string>
     <string name="login_privacy">Aviso de Privacidad</string>
     <string name="login_welcome">¡Bienvenido de nuevo, %1$s!</string>
-    <string name="error_required">Completa este campo.</string>
-    <string name="error_email">Introduce un correo electrónico válido.</string>
 
     <!-- Aviso de privacidad -->
     <string name="privacy_title">Aviso de Privacidad RECICLASH</string>
-    <string name="privacy_body">En cumplimiento con la Ley de Protección de Datos Universitarios, RECICLASH recopila información de reciclaje y puntos de clase con fines exclusivamente académicos y de gamificación institucional. Tus datos biométricos o de cámara son procesados de forma segura mediante IA multimodal sin almacenamiento permanente de imágenes personales.</string>
+    <string name="privacy_body">En cumplimiento con la Ley de Protección de Datos Universitarios, RECICLASH recopila tu nombre, correo, datos académicos, tus registros de reciclaje y las fotos de los residuos que registras, con fines exclusivamente académicos y de gamificación institucional. Las fotos se guardan de forma privada para verificar que el conteo de residuos sea exacto; ningún otro usuario de la app puede ver tus datos ni tus fotos.</string>
     <string name="privacy_ok">Entendido</string>
 
     <!-- Registro -->
@@ -33,6 +62,8 @@
     <string name="register_user_type">Tipo de Usuario</string>
     <string name="register_full_name">Nombre Completo</string>
     <string name="register_full_name_hint">Ej. Sofía Hernández</string>
+    <string name="register_username">Nombre de Usuario</string>
+    <string name="register_username_hint">Ej. sofia.hdz</string>
     <string name="register_email">Correo Electrónico Institucional</string>
     <string name="register_email_hint">usuario@universidad.edu</string>
     <string name="register_career">Carrera</string>
@@ -42,27 +73,40 @@
     <string name="register_password">Contraseña</string>
     <string name="register_password_hint">••••••••</string>
     <string name="register_submit">Completar Registro y Acceder</string>
+    <string name="register_submitting">Creando cuenta…</string>
     <string name="register_success">¡Cuenta creada exitosamente!</string>
+    <string name="register_confirm_email">¡Cuenta creada! Te enviamos un correo para confirmarla. Después inicia sesión.</string>
+
+    <!-- Inicio -->
+    <string name="start_loading">Cargando tu perfil…</string>
+    <string name="start_logout">Cerrar sesión</string>
 
     <!-- Inicio del alumno -->
     <string name="home_greeting">Hola, bienvenido</string>
     <string name="home_exp_label">Puntos de Nivel (EXP)</string>
     <string name="home_exp_value">%1$d EXP</string>
-    <string name="home_level_badge">Nivel 3 🌱</string>
+    <string name="home_level_badge">Nivel %1$d 🌱</string>
+    <string name="home_next_level">Te faltan %1$d EXP para el Nivel %2$d</string>
+    <string name="home_max_level">¡Alcanzaste el nivel máximo!</string>
     <string name="home_bonus_label">Bonus para Puntos de Clases</string>
-    <string name="home_bonus_value">%1$d / 100 pts</string>
+    <string name="home_bonus_value">%1$d / %2$d pts</string>
     <string name="home_bonus_goal_reached">✨ ¡Meta alcanzada! Genera tu código QR de profesor.</string>
-    <string name="home_bonus_hint">Recicla más residuos para completar la barra (Regla: +8, +4, +2 pts).</string>
+    <string name="home_bonus_hint">Recicla más residuos para completar la barra. Los primeros escaneos de cada día suman más.</string>
     <string name="home_generate_qr">Generar Código QR de Intercambio</string>
-    <string name="home_action_scan">Escanear Residuo (IA)</string>
-    <string name="home_action_scan_sub" tools:ignore="Typos">Gemini Vision</string>
+    <string name="home_action_scan">Escanear Residuo</string>
+    <string name="home_action_scan_sub">Foto y material</string>
     <string name="home_action_map">Mapa Campus</string>
     <string name="home_action_map_sub">Contenedores y Rutas</string>
     <string name="home_recent_activity">Actividad Reciente</string>
     <string name="home_verified_history">Historial verificado</string>
+    <string name="home_empty_scans">Aún no tienes escaneos. ¡Registra tu primer residuo!</string>
     <string name="history_meta">%1$s • %2$s</string>
     <string name="history_exp">+%1$d EXP</string>
-    <string name="history_bonus">+%1$d pts bonus</string>
+    <plurals name="history_quantity">
+        <item quantity="one">%1$d pieza</item>
+        <item quantity="many">%1$d piezas</item>
+        <item quantity="other">%1$d piezas</item>
+    </plurals>
 
     <!-- Navegación inferior -->
     <string name="nav_home">Home</string>
@@ -70,28 +114,42 @@
     <string name="nav_map">Mapa</string>
     <string name="nav_profile">Perfil</string>
 
-    <!-- Diálogo QR del alumno -->
-    <string name="qr_title">QR Cifrado Único</string>
-    <string name="qr_student_info">Alumno: %1$s (%2$s)</string>
-    <string name="qr_points_label">Puntos a transferir: </string>
-    <string name="qr_points_value">100 Pts</string>
-    <string name="qr_note">Muestra este código al profesor para drenar tus puntos y agregarlos a tu materia.</string>
-    <string name="qr_simulate">Simular Escaneo del Profesor</string>
-    <string name="qr_redeemed">¡100 Puntos canjeados y transferidos al profesor con éxito!</string>
+    <!-- Diálogo QR del alumno (el canje llega en una fase posterior) -->
+    <string name="qr_title">Canje con tu profesor</string>
+    <string name="qr_coming_soon">¡Completaste tu bonus de %1$d pts! El canje con código QR estará disponible en una próxima versión. Tus puntos quedan guardados.</string>
 
     <!-- Escáner -->
-    <string name="scanner_title">Escáner Inteligente Gemini AI</string>
-    <string name="scanner_aim">Apunta la cámara al residuo</string>
-    <string name="scanner_analyzing">Analizando Residuo con Gemini IA…</string>
-    <string name="scanner_analyzing_sub">Identificando material y reciclabilidad</string>
-    <string name="scanner_capture">Capturar y Reconocer con IA</string>
+    <string name="scanner_title">Escáner Inteligente</string>
+    <string name="scanner_aim">Toma una foto del residuo</string>
+    <string name="scanner_saving">Registrando residuo…</string>
+    <string name="scanner_saving_sub">Subiendo la foto y guardando tu escaneo</string>
+    <string name="scanner_take_photo">Tomar foto del residuo</string>
+    <string name="scanner_retake_photo">Tomar otra foto</string>
     <string name="scanner_upload">Subir imagen desde galería</string>
-    <string name="scanner_badge">100% Reciclable</string>
-    <string name="scanner_recommendation_label">Recomendación Gemini:</string>
-    <string name="scanner_recommendation">Enjuaga el envase, retira la tapa y deposítalo en el contenedor azul de plásticos del Edificio A.</string>
+    <string name="scanner_material_label">Material</string>
+    <string name="scanner_description_label">¿Qué es? (opcional)</string>
+    <string name="scanner_description_hint">Ej. Botella de agua</string>
+    <string name="scanner_quantity_label">Cantidad (piezas)</string>
+    <string name="scanner_weight_label">Peso aprox. en g (opcional)</string>
+    <string name="scanner_points_preview">Ganarás %1$d EXP</string>
+    <string name="scanner_submit">Registrar residuo</string>
+    <string name="scanner_need_photo">Primero toma o elige una foto del residuo.</string>
+    <string name="scanner_need_material">Elige el material del residuo.</string>
+    <string name="scanner_quantity_error">Escribe una cantidad entre 1 y 50.</string>
+    <string name="scanner_weight_error">Escribe un peso mayor a 0.</string>
+    <string name="scanner_bonus">+%1$d pts bonus</string>
+    <string name="scanner_recommendation_label">Recomendación:</string>
     <string name="scanner_accept">Aceptar y Volver al Inicio</string>
+    <string name="scanner_saved">¡Residuo registrado!</string>
 
-    <!-- Mapa -->
+    <!-- Recomendaciones por material (contenedores del campus) -->
+    <string name="recommend_plastico">Enjuaga el envase, retira la tapa y deposítalo en el contenedor de plásticos del Edificio A.</string>
+    <string name="recommend_papel_carton">Aplánalo y deposítalo en el contenedor de papel del Edificio B o en el de cartón de la Biblioteca.</string>
+    <string name="recommend_organico">Deposítalo en el contenedor de orgánicos del Edificio B.</string>
+    <string name="recommend_electronico">Llévalo al contenedor de electrónicos de la Biblioteca Central.</string>
+    <string name="recommend_default">Limpia el residuo y deposítalo en el contenedor correspondiente más cercano.</string>
+
+    <!-- Mapa (contenido fijo del campus) -->
     <string name="map_title">Mapa de Contenedores en Campus</string>
     <string name="map_default_title">Contenedor Seleccionado: Edificio A</string>
     <string name="map_default_instruction">Instrucción: Camina 30m al norte pasando la explanada central. El contenedor inteligente está habilitado.</string>
@@ -103,24 +161,29 @@
 
     <!-- Perfil -->
     <string name="profile_title">Perfil de Alumno</string>
+    <string name="profile_subtitle">@%1$s • %2$s</string>
     <string name="profile_grade">Grado y Grupo:</string>
+    <string name="profile_level">Nivel Actual:</string>
+    <string name="profile_level_value">Nivel %1$d</string>
     <string name="profile_exp">Puntos EXP Totales:</string>
+    <string name="profile_scans">Escaneos Totales:</string>
     <string name="profile_bonus">Bonus de Clase Actual:</string>
+    <string name="profile_by_material">Escaneos por Material</string>
+    <string name="profile_material_value">%1$d • %2$d EXP</string>
 
     <!-- Panel del profesor -->
     <string name="prof_panel">Panel Docente</string>
     <string name="prof_department">Departamento</string>
+    <string name="prof_department_none">Sin asignar</string>
     <string name="prof_redeemed_count">Alumnos Canjeados</string>
     <string name="prof_scan_qr">Escanear QR de Alumno</string>
     <string name="prof_points_log">Registro de Puntos Otorgados</string>
     <string name="prof_search_hint">Buscar alumno…</string>
     <string name="prof_student_meta">%1$s • %2$s • %3$s</string>
     <string name="prof_points">+%1$d Pts</string>
-    <string name="prof_camera_title">Cámara Activa para Lector QR</string>
-    <string name="prof_camera_body">Apunta al código QR generado en el perfil del alumno para registrar sus 100 puntos en la materia.</string>
-    <string name="prof_simulate_scan">Simular Escaneo Exitoso</string>
-    <string name="prof_scan_success">¡100 Puntos de Clase otorgados e historiales actualizados!</string>
-    <string name="cancel">Cancelar</string>
+    <string name="prof_empty">Aún no hay canjes registrados. El canje con QR llegará en una próxima versión.</string>
+    <string name="prof_camera_title">Lector QR</string>
+    <string name="prof_camera_body">El canje de puntos con código QR estará disponible en una próxima versión.</string>
 
     <!-- Sesión -->
     <string name="logout_done">Sesión cerrada correctamente</string>

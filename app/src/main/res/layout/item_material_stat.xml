@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila de "Escaneos por Material" en el perfil -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout style="@style/Widget.Reciclash.ProfileRow">
+        <TextView
+            android:id="@+id/statLabel"
+            style="@style/Text.ProfileLabel" />
+        <TextView
+            android:id="@+id/statValue"
+            style="@style/Text.ProfileValue"
+            android:textColor="@color/dark_green" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/statDivider"
+        style="@style/Widget.Reciclash.Divider" />
+</LinearLayout>

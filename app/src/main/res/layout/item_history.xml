@@ -32,8 +32,7 @@
             style="@style/Text.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="12sp"
-            tools:text="Botella PET" />
+            android:textSize="12sp" />
 
         <TextView
             android:id="@+id/itemMeta"
@@ -41,8 +40,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:textSize="11sp"
-            tools:text="Plástico • Hoy, 10:30 AM" />
+            android:textSize="11sp" />
     </LinearLayout>
 
     <LinearLayout
@@ -57,17 +55,15 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/emerald_600"
-            android:textSize="12sp"
-            tools:text="+10 EXP" />
+            android:textSize="12sp" />
 
         <TextView
-            android:id="@+id/itemBonus"
+            android:id="@+id/itemQuantity"
             style="@style/Text.Medium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:textColor="@color/amber_600"
-            android:textSize="11sp"
-            tools:text="+8 pts bonus" />
+            android:textColor="@color/slate_500"
+            android:textSize="11sp" />
     </LinearLayout>
 </LinearLayout>

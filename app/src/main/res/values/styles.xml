@@ -38,6 +38,48 @@
         <item name="android:textColor">@color/slate_600</item>
         <item name="android:layout_marginBottom">6dp</item>
     </style>
+    <!-- Filas "etiqueta: valor" del perfil -->
+    <style name="Text.ProfileLabel" parent="Text.Medium">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textColor">@color/slate_500</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="Text.ProfileValue" parent="Text.Bold">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="Widget.Reciclash.ProfileRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+    </style>
+    <style name="Widget.Reciclash.Divider" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">@color/slate_200</item>
+    </style>
+
+    <!-- Chips de selección de material en el escáner -->
+    <style name="Widget.Reciclash.MaterialChip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/toggle_bg</item>
+        <item name="chipStrokeColor">@color/toggle_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textColor">@color/toggle_text</item>
+        <item name="android:textAppearance">@style/TextAppearance.Reciclash.Chip</item>
+        <item name="checkedIconTint">@color/dark_green</item>
+        <item name="chipCornerRadius">10dp</item>
+    </style>
+    <style name="TextAppearance.Reciclash.Chip" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
     <style name="Text.Caption" parent="Text">
         <item name="android:textSize">11sp</item>
         <item name="android:textColor">@color/slate_500</item>

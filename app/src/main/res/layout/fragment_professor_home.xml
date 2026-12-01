@@ -23,8 +23,7 @@
             android:background="@drawable/bg_avatar_professor"
             android:gravity="center"
             android:textColor="@color/petrol"
-            android:textSize="18sp"
-            tools:text="C" />
+            android:textSize="18sp" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -48,8 +47,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:textColor="@color/petrol"
-                android:textSize="15sp"
-                tools:text="Carlos Mendoza" />
+                android:textSize="15sp" />
         </LinearLayout>
 
         <ImageButton
@@ -94,8 +92,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:textColor="@color/white"
-                android:textSize="12sp"
-                tools:text="Ingeniería y Tecnologías" />
+                android:textSize="12sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -121,8 +118,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:textColor="@color/white"
-                android:textSize="18sp"
-                tools:text="2" />
+                android:textSize="18sp" />
         </LinearLayout>
     </LinearLayout>
 
@@ -172,6 +168,20 @@
             android:textColorHint="@color/slate_400"
             android:textSize="12sp" />
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/emptyText"
+        style="@style/Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:lineSpacingMultiplier="1.2"
+        android:paddingHorizontal="16dp"
+        android:text="@string/prof_empty"
+        android:textColor="@color/slate_500"
+        android:textSize="13sp"
+        android:visibility="gone" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/redeemedList"
