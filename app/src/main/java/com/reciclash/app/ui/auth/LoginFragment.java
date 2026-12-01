@@ -1,9 +1,6 @@
 package com.reciclash.app.ui.auth;
 
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,25 +12,24 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
-import com.google.android.material.textfield.TextInputLayout;
 import com.reciclash.app.R;
 import com.reciclash.app.databinding.FragmentLoginBinding;
-import com.reciclash.app.model.Role;
+import com.reciclash.app.domain.AuthValidator;
+import com.reciclash.app.model.Profile;
 import com.reciclash.app.ui.SessionViewModel;
+import com.reciclash.app.ui.common.ErrorMessages;
+import com.reciclash.app.ui.common.UiState;
 import com.reciclash.app.ui.common.UiUtils;
 
 /**
- * Pantalla 1: inicio de sesión simulado. No valida credenciales: solo exige que los campos
- * no estén vacíos (como el atributo "required" del HTML) y entra según el rol elegido.
+ * Inicio de sesión real con Supabase Auth (correo y contraseña). El rol ya no se elige aquí:
+ * se lee del perfil guardado en la base de datos.
  */
 public class LoginFragment extends Fragment {
 
-    /** Pausa entre el mensaje de bienvenida y el cambio de pantalla (igual que el HTML). */
-    static final long NAVIGATION_DELAY_MS = 800L;
-
     private FragmentLoginBinding binding;
+    private LoginViewModel viewModel;
     private SessionViewModel session;
-    private final Handler handler = new Handler(Looper.getMainLooper());
 
     @Nullable
     @Override
@@ -45,6 +41,7 @@ public class LoginFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        viewModel = new ViewModelProvider(this).get(LoginViewModel.class);
         session = new ViewModelProvider(requireActivity()).get(SessionViewModel.class);
 
         binding.passwordInput.setOnEditorActionListener((v, actionId, event) -> {
@@ -59,35 +56,56 @@ public class LoginFragment extends Fragment {
                 NavHostFragment.findNavController(this).navigate(R.id.action_login_to_register));
         binding.privacyButton.setOnClickListener(v ->
                 new PrivacyDialogFragment().show(getChildFragmentManager(), PrivacyDialogFragment.TAG));
+
+        viewModel.getState().observe(getViewLifecycleOwner(), this::render);
     }
 
     private void submit() {
-        boolean userOk = requireFilled(binding.userLayout);
-        boolean passOk = requireFilled(binding.passwordLayout);
-        if (!userOk || !passOk) {
+        String email = text(binding.emailInput.getText());
+        String password = binding.passwordInput.getText() == null ? "" : binding.passwordInput.getText().toString();
+
+        AuthValidator.Problem emailProblem = AuthValidator.checkEmail(email);
+        AuthValidator.Problem passProblem = AuthValidator.checkRequired(password);
+        binding.emailLayout.setError(emailProblem == null ? null : getString(
+                emailProblem == AuthValidator.Problem.REQUIRED ? R.string.error_required : R.string.error_email));
+        binding.passwordLayout.setError(passProblem == null ? null : getString(R.string.error_required));
+        binding.formError.setVisibility(View.GONE);
+        if (emailProblem != null || passProblem != null) return;
+
+        viewModel.signIn(email, password);
+    }
+
+    private void render(@Nullable UiState<Profile> state) {
+        boolean loading = state != null && state.isLoading();
+        binding.submitButton.setEnabled(!loading);
+        binding.submitButton.setText(loading ? R.string.login_submitting : R.string.login_submit);
+        binding.emailInput.setEnabled(!loading);
+        binding.passwordInput.setEnabled(!loading);
+        if (state == null || loading) return;
+
+        if (state.isError()) {
+            binding.formError.setText(ErrorMessages.from(requireContext(), state.getError()));
+            binding.formError.setVisibility(View.VISIBLE);
+            viewModel.consume();
             return;
         }
 
-        Role role = binding.roleToggle.getCheckedButtonId() == R.id.roleProfessor
-                ? Role.PROFESOR : Role.ALUMNO;
-        String username = session.login(String.valueOf(binding.userInput.getText()), role);
-        UiUtils.showMessage(this, getString(R.string.login_welcome, username));
-
-        handler.postDelayed(() -> NavHostFragment.findNavController(this).navigate(
-                role == Role.ALUMNO ? R.id.action_global_studentHome : R.id.action_global_professorHome),
-                NAVIGATION_DELAY_MS);
+        Profile profile = state.getData();
+        if (profile != null) {
+            viewModel.consume();
+            session.setProfile(profile);
+            UiUtils.showMessage(this, getString(R.string.login_welcome, profile.getFullName()));
+            UiUtils.goToRoleHome(this, profile.getRole());
+        }
     }
 
-    /** Marca el campo como obligatorio si está vacío. */
-    private boolean requireFilled(@NonNull TextInputLayout layout) {
-        boolean empty = layout.getEditText() == null || TextUtils.isEmpty(layout.getEditText().getText());
-        layout.setError(empty ? getString(R.string.error_required) : null);
-        return !empty;
+    @NonNull
+    private static String text(@Nullable CharSequence value) {
+        return value == null ? "" : value.toString().trim();
     }
 
     @Override
     public void onDestroyView() {
-        handler.removeCallbacksAndMessages(null);
         binding = null;
         super.onDestroyView();
     }

@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Grafo de navegación: equivale al switch de "currentScreen" del HTML -->
+<!-- Grafo de navegación. La app siempre arranca en startFragment, que revisa la sesión:
+     sin sesión manda al login; con sesión, al inicio del alumno o del profesor (rutas protegidas). -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/loginFragment">
+    app:startDestination="@id/startFragment">
+
+    <fragment
+        android:id="@+id/startFragment"
+        android:name="com.reciclash.app.ui.start.StartFragment"
+        android:label="Inicio" />
 
     <!-- Acciones globales: limpian la pila para que "Atrás" no regrese a pantallas anteriores -->
     <action

@@ -13,13 +13,15 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.reciclash.app.R;
 import com.reciclash.app.databinding.FragmentProfessorHomeBinding;
+import com.reciclash.app.model.Profile;
 import com.reciclash.app.ui.SessionViewModel;
 import com.reciclash.app.ui.common.UiUtils;
 
 /**
- * Pantalla 5: panel docente. Muestra el departamento, los canjes registrados con buscador
- * y permite simular la lectura del QR de un alumno.
+ * Panel docente. El encabezado usa el perfil real del profesor; la lista de canjes queda
+ * vacía hasta que se implemente la fase de canjes.
  */
 public class ProfessorHomeFragment extends Fragment {
 
@@ -38,16 +40,19 @@ public class ProfessorHomeFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         SessionViewModel session = new ViewModelProvider(requireActivity()).get(SessionViewModel.class);
+        if (!UiUtils.ensureSession(this)) return; // ruta protegida
         viewModel = new ViewModelProvider(this).get(ProfessorViewModel.class);
 
-        // Nota: igual que en la simulación HTML, el encabezado muestra el nombre guardado en el
-        // usuario de la sesión (por defecto "Carlos Mendoza"), no el nombre del profesor.
-        session.getUser().observe(getViewLifecycleOwner(), user -> {
-            binding.avatar.setText(user.getInitial());
-            binding.userName.setText(user.getName());
+        // Datos reales del perfil del profesor guardado en Supabase
+        session.getProfile().observe(getViewLifecycleOwner(), state -> {
+            Profile profile = state == null ? null : state.getData();
+            binding.avatar.setText(profile == null ? "" : profile.getInitial());
+            binding.userName.setText(profile == null ? "" : profile.getFullName());
+            String department = profile == null ? null : profile.getCareer();
+            binding.department.setText(department == null || department.isEmpty()
+                    ? getString(R.string.prof_department_none) : department);
         });
 
-        binding.department.setText(viewModel.getDepartment());
         binding.logoutButton.setOnClickListener(v -> UiUtils.logout(this));
         binding.scanQrButton.setOnClickListener(v ->
                 new ProfessorScanDialogFragment().show(getChildFragmentManager(), ProfessorScanDialogFragment.TAG));
@@ -64,12 +69,10 @@ public class ProfessorHomeFragment extends Fragment {
             }
         });
 
-        // Tras un escaneo simulado el HTML volvía a pintar la pantalla, lo que vaciaba el buscador
-        getChildFragmentManager().setFragmentResultListener(ProfessorScanDialogFragment.RESULT_KEY,
-                getViewLifecycleOwner(), (key, result) -> binding.searchInput.setText(""));
-
-        viewModel.getAllRedeemed().observe(getViewLifecycleOwner(), list ->
-                binding.redeemedCount.setText(String.valueOf(list.size())));
+        viewModel.getAllRedeemed().observe(getViewLifecycleOwner(), list -> {
+            binding.redeemedCount.setText(String.valueOf(list.size()));
+            binding.emptyText.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);
+        });
         viewModel.getFilteredRedeemed().observe(getViewLifecycleOwner(), adapter::submitList);
     }
 

@@ -42,19 +42,19 @@
             android:textSize="14sp" />
 
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/userLayout"
+            android:id="@+id/emailLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             app:startIconDrawable="@drawable/ic_person">
 
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/userInput"
+                android:id="@+id/emailInput"
                 style="@style/Widget.Reciclash.EditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:autofillHints="username"
-                android:hint="@string/login_user_hint"
+                android:autofillHints="emailAddress"
+                android:hint="@string/login_email_hint"
                 android:imeOptions="actionNext"
                 android:inputType="textEmailAddress" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -77,46 +77,18 @@
                 android:inputType="textPassword" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Selector de rol simulado -->
-        <LinearLayout
+        <!-- Error del servidor (credenciales incorrectas, sin conexión, etc.) -->
+        <TextView
+            android:id="@+id/formError"
+            style="@style/Text.Medium"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                style="@style/Text"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/login_role_label"
-                android:textColor="@color/slate_600"
-                android:textSize="12sp" />
-
-            <com.google.android.material.button.MaterialButtonToggleGroup
-                android:id="@+id/roleToggle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:checkedButton="@id/roleStudent"
-                app:selectionRequired="true"
-                app:singleSelection="true">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/roleStudent"
-                    style="@style/Widget.Reciclash.RoleToggle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/role_student" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/roleProfessor"
-                    style="@style/Widget.Reciclash.RoleToggle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/role_professor" />
-            </com.google.android.material.button.MaterialButtonToggleGroup>
-        </LinearLayout>
+            android:layout_marginTop="12dp"
+            android:accessibilityLiveRegion="polite"
+            android:gravity="center"
+            android:textColor="@color/red_600"
+            android:textSize="13sp"
+            android:visibility="gone" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/submitButton"

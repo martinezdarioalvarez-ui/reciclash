@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Lector QR del profesor: en esta fase solo informa que el canje llegará después -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/bg_dialog"
@@ -9,29 +9,14 @@
     android:orientation="vertical"
     android:padding="24dp">
 
-    <!-- Cámara simulada con línea de escaneo -->
-    <FrameLayout
+    <ImageView
         android:layout_width="80dp"
         android:layout_height="80dp"
         android:background="@drawable/bg_camera_box"
-        android:clipToOutline="true"
-            tools:targetApi="31">
-
-        <View
-            android:id="@+id/scanLine"
-            android:layout_width="match_parent"
-            android:layout_height="2dp"
-            android:layout_gravity="center_vertical"
-            android:background="@drawable/bg_scan_line" />
-
-        <ImageView
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:layout_gravity="center"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ic_camera"
-            app:tint="@color/emerald_400" />
-    </FrameLayout>
+        android:importantForAccessibility="no"
+        android:padding="24dp"
+        android:src="@drawable/ic_qr_code"
+        app:tint="@color/emerald_400" />
 
     <TextView
         style="@style/Text.Bold"
@@ -53,20 +38,11 @@
         android:textSize="12sp" />
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/simulateButton"
+        android:id="@+id/okButton"
         style="@style/Widget.Reciclash.Button.Small"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="@string/prof_simulate_scan" />
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/cancelButton"
-        style="@style/Widget.Reciclash.Button.Small.Neutral"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:minHeight="40dp"
-        android:text="@string/cancel" />
+        android:text="@string/ok" />
 
 </LinearLayout>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vista de estado reutilizable: cargando, vacío o error con botón de reintentar -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:minHeight="96dp"
+    android:orientation="vertical"
+    android:paddingVertical="16dp">
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/stateProgress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/loading"
+        android:indeterminate="true"
+        app:indicatorColor="@color/mint_btn"
+        app:indicatorSize="32dp"
+        app:trackThickness="3dp" />
+
+    <TextView
+        android:id="@+id/stateMessage"
+        style="@style/Text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:lineSpacingMultiplier="1.2"
+        android:paddingHorizontal="16dp"
+        android:textColor="@color/slate_500"
+        android:textSize="13sp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/stateRetry"
+        style="@style/Widget.Reciclash.Button.Small.Neutral"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:minHeight="40dp"
+        android:paddingHorizontal="24dp"
+        android:text="@string/retry" />
+
+</LinearLayout>

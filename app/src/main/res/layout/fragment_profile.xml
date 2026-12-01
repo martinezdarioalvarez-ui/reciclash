@@ -34,7 +34,7 @@
                 android:gravity="center"
                 android:textColor="@color/dark_green"
                 android:textSize="26sp"
-                tools:text="C" />
+                tools:text="S" />
 
             <TextView
                 android:id="@+id/name"
@@ -43,18 +43,19 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:textSize="17sp"
-                tools:text="Carlos Mendoza" />
+                tools:text="Sofía Hernández" />
 
             <TextView
-                android:id="@+id/career"
+                android:id="@+id/subtitle"
                 style="@style/Text.Caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
+                android:gravity="center"
                 android:textSize="12sp"
-                tools:text="Ingeniería en Sistemas" />
+                tools:text="\@sofia.hdz • Ing. Sistemas" />
 
-            <!-- Datos del alumno -->
+            <!-- Datos y progreso del alumno -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -64,90 +65,91 @@
                 android:paddingHorizontal="14dp"
                 android:paddingVertical="6dp">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:paddingVertical="10dp">
-
+                <LinearLayout style="@style/Widget.Reciclash.ProfileRow">
                     <TextView
-                        style="@style/Text.Medium"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/profile_grade"
-                        android:textColor="@color/slate_500"
-                        android:textSize="12sp" />
-
+                        style="@style/Text.ProfileLabel"
+                        android:text="@string/profile_grade" />
                     <TextView
                         android:id="@+id/gradeValue"
-                        style="@style/Text.Bold"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textSize="12sp"
-                        tools:text="4° &quot;B&quot;" />
+                        style="@style/Text.ProfileValue"
+                        tools:text="4° B" />
                 </LinearLayout>
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/slate_200" />
+                <View style="@style/Widget.Reciclash.Divider" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:paddingVertical="10dp">
-
+                <LinearLayout style="@style/Widget.Reciclash.ProfileRow">
                     <TextView
-                        style="@style/Text.Medium"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/profile_exp"
-                        android:textColor="@color/slate_500"
-                        android:textSize="12sp" />
+                        style="@style/Text.ProfileLabel"
+                        android:text="@string/profile_level" />
+                    <TextView
+                        android:id="@+id/levelValue"
+                        style="@style/Text.ProfileValue"
+                        android:textColor="@color/petrol"
+                        tools:text="Nivel 1" />
+                </LinearLayout>
 
+                <View style="@style/Widget.Reciclash.Divider" />
+
+                <LinearLayout style="@style/Widget.Reciclash.ProfileRow">
+                    <TextView
+                        style="@style/Text.ProfileLabel"
+                        android:text="@string/profile_exp" />
                     <TextView
                         android:id="@+id/expValue"
-                        style="@style/Text.Bold"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        style="@style/Text.ProfileValue"
                         android:textColor="@color/emerald_600"
-                        android:textSize="12sp"
-                        tools:text="120 EXP" />
+                        tools:text="72 EXP" />
                 </LinearLayout>
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/slate_200" />
+                <View style="@style/Widget.Reciclash.Divider" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:paddingVertical="10dp">
-
+                <LinearLayout style="@style/Widget.Reciclash.ProfileRow">
                     <TextView
-                        style="@style/Text.Medium"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/profile_bonus"
-                        android:textColor="@color/slate_500"
-                        android:textSize="12sp" />
+                        style="@style/Text.ProfileLabel"
+                        android:text="@string/profile_scans" />
+                    <TextView
+                        android:id="@+id/scansValue"
+                        style="@style/Text.ProfileValue"
+                        tools:text="4" />
+                </LinearLayout>
 
+                <View style="@style/Widget.Reciclash.Divider" />
+
+                <LinearLayout style="@style/Widget.Reciclash.ProfileRow">
+                    <TextView
+                        style="@style/Text.ProfileLabel"
+                        android:text="@string/profile_bonus" />
                     <TextView
                         android:id="@+id/bonusValue"
-                        style="@style/Text.Bold"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        style="@style/Text.ProfileValue"
                         android:textColor="@color/amber_600"
-                        android:textSize="12sp"
-                        tools:text="64 / 100 pts" />
+                        tools:text="14 / 100 pts" />
                 </LinearLayout>
             </LinearLayout>
+
+            <!-- Estadísticas por material -->
+            <TextView
+                style="@style/Text.SectionLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/profile_by_material" />
+
+            <include
+                android:id="@+id/statsState"
+                layout="@layout/view_state" />
+
+            <LinearLayout
+                android:id="@+id/materialStats"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_panel_slate"
+                android:orientation="vertical"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="6dp"
+                android:visibility="gone"
+                tools:visibility="visible" />
         </LinearLayout>
     </ScrollView>
 

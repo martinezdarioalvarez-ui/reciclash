@@ -104,6 +104,11 @@ public final class SupabaseClient {
         return sessionExpired;
     }
 
+    /** Marca el aviso de sesión vencida como atendido. */
+    public void acknowledgeSessionExpired() {
+        sessionExpired.postValue(false);
+    }
+
     // =============================================================================================
     // Auth (peticiones sin sesión)
     // =============================================================================================

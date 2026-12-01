@@ -1,20 +1,27 @@
 package com.reciclash.app.model;
 
-/**
- * Roles disponibles en la simulación. El texto visible coincide con el valor
- * que usaba el selector del HTML original ("Alumno" / "Profesor").
- */
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+/** Tipo de usuario. {@code dbValue} es el texto guardado en la columna profiles.role. */
 public enum Role {
-    ALUMNO("Alumno"),
-    PROFESOR("Profesor");
+    ALUMNO("alumno"),
+    PROFESOR("profesor");
 
-    private final String label;
+    private final String dbValue;
 
-    Role(String label) {
-        this.label = label;
+    Role(String dbValue) {
+        this.dbValue = dbValue;
     }
 
-    public String getLabel() {
-        return label;
+    @NonNull
+    public String getDbValue() {
+        return dbValue;
+    }
+
+    /** Convierte el valor de la base de datos; cualquier valor desconocido se trata como alumno. */
+    @NonNull
+    public static Role fromDb(@Nullable String value) {
+        return PROFESOR.dbValue.equals(value) ? PROFESOR : ALUMNO;
     }
 }

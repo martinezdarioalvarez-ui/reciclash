@@ -34,6 +34,7 @@ public class MapFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        if (!UiUtils.ensureSession(this)) return; // ruta protegida
         viewModel = new ViewModelProvider(this).get(MapViewModel.class);
 
         binding.header.headerTitle.setText(R.string.map_title);

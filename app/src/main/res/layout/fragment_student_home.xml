@@ -126,16 +126,26 @@
                                 android:textColor="@color/white"
                                 android:textSize="26sp"
                                 tools:text="120 EXP" />
+
+                            <TextView
+                                android:id="@+id/nextLevelText"
+                                style="@style/Text"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:textColor="@color/emerald_100"
+                                android:textSize="12sp"
+                                tools:text="Te faltan 30 EXP para el Nivel 2" />
                         </LinearLayout>
 
                         <TextView
+                            android:id="@+id/levelBadge"
                             style="@style/Text.Medium"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_chip_translucent"
                             android:paddingHorizontal="12dp"
                             android:paddingVertical="5dp"
-                            android:text="@string/home_level_badge"
                             android:textColor="@color/white"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -324,6 +334,11 @@
                     android:textColor="@color/slate_400"
                     android:textSize="11sp" />
             </LinearLayout>
+
+            <!-- Cargando / "Aún no tienes escaneos" / error con reintentar -->
+            <include
+                android:id="@+id/historyState"
+                layout="@layout/view_state" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/historyList"

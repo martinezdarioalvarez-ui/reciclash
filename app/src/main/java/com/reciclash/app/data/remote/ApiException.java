@@ -17,6 +17,7 @@ public class ApiException extends Exception {
     public static final String USERNAME_TAKEN = "username_taken";
     public static final String PROFILE_MISSING = "profile_missing";
     public static final String INVALID_RESPONSE = "invalid_response";
+    public static final String IMAGE_ERROR = "image_error";
 
     private final int httpStatus;
     @NonNull private final String errorCode;

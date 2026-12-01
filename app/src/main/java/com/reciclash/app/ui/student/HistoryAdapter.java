@@ -11,10 +11,11 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.reciclash.app.R;
 import com.reciclash.app.databinding.ItemHistoryBinding;
-import com.reciclash.app.model.HistoryItem;
+import com.reciclash.app.model.Scan;
+import com.reciclash.app.util.DateFormatter;
 
-/** Lista de "Actividad Reciente" del alumno. */
-public class HistoryAdapter extends ListAdapter<HistoryItem, HistoryAdapter.ViewHolder> {
+/** Lista de "Actividad Reciente": escaneos reales del usuario guardados en Supabase. */
+public class HistoryAdapter extends ListAdapter<Scan, HistoryAdapter.ViewHolder> {
 
     public HistoryAdapter() {
         super(DIFF);
@@ -40,24 +41,25 @@ public class HistoryAdapter extends ListAdapter<HistoryItem, HistoryAdapter.View
             this.binding = binding;
         }
 
-        void bind(@NonNull HistoryItem item) {
+        void bind(@NonNull Scan scan) {
             Context c = binding.getRoot().getContext();
-            binding.itemName.setText(item.getItem());
-            binding.itemMeta.setText(c.getString(R.string.history_meta, item.getType(), item.getDate()));
-            binding.itemExp.setText(c.getString(R.string.history_exp, item.getExp()));
-            binding.itemBonus.setText(c.getString(R.string.history_bonus, item.getBonus()));
+            binding.itemName.setText(scan.getTitle());
+            binding.itemMeta.setText(c.getString(R.string.history_meta,
+                    scan.getMaterialLabel(), DateFormatter.format(scan.getCreatedAt())));
+            binding.itemExp.setText(c.getString(R.string.history_exp, scan.getPoints()));
+            binding.itemQuantity.setText(c.getResources().getQuantityString(
+                    R.plurals.history_quantity, scan.getQuantity(), scan.getQuantity()));
         }
     }
 
-    // El historial no tiene id propio: dos registros son "el mismo" si todos sus campos coinciden
-    private static final DiffUtil.ItemCallback<HistoryItem> DIFF = new DiffUtil.ItemCallback<HistoryItem>() {
+    private static final DiffUtil.ItemCallback<Scan> DIFF = new DiffUtil.ItemCallback<Scan>() {
         @Override
-        public boolean areItemsTheSame(@NonNull HistoryItem a, @NonNull HistoryItem b) {
-            return a == b;
+        public boolean areItemsTheSame(@NonNull Scan a, @NonNull Scan b) {
+            return a.getId().equals(b.getId());
         }
 
         @Override
-        public boolean areContentsTheSame(@NonNull HistoryItem a, @NonNull HistoryItem b) {
+        public boolean areContentsTheSame(@NonNull Scan a, @NonNull Scan b) {
             return a.equals(b);
         }
     };
