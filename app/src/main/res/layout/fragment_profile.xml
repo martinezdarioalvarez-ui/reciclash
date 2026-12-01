@@ -33,8 +33,7 @@
                 android:elevation="3dp"
                 android:gravity="center"
                 android:textColor="@color/dark_green"
-                android:textSize="26sp"
-                tools:text="S" />
+                android:textSize="26sp" />
 
             <TextView
                 android:id="@+id/name"
@@ -42,8 +41,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:textSize="17sp"
-                tools:text="Sofía Hernández" />
+                android:textSize="17sp" />
 
             <TextView
                 android:id="@+id/subtitle"
@@ -52,8 +50,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:gravity="center"
-                android:textSize="12sp"
-                tools:text="\@sofia.hdz • Ing. Sistemas" />
+                android:textSize="12sp" />
 
             <!-- Datos y progreso del alumno -->
             <LinearLayout
@@ -71,8 +68,7 @@
                         android:text="@string/profile_grade" />
                     <TextView
                         android:id="@+id/gradeValue"
-                        style="@style/Text.ProfileValue"
-                        tools:text="4° B" />
+                        style="@style/Text.ProfileValue" />
                 </LinearLayout>
 
                 <View style="@style/Widget.Reciclash.Divider" />
@@ -84,8 +80,7 @@
                     <TextView
                         android:id="@+id/levelValue"
                         style="@style/Text.ProfileValue"
-                        android:textColor="@color/petrol"
-                        tools:text="Nivel 1" />
+                        android:textColor="@color/petrol" />
                 </LinearLayout>
 
                 <View style="@style/Widget.Reciclash.Divider" />
@@ -97,8 +92,7 @@
                     <TextView
                         android:id="@+id/expValue"
                         style="@style/Text.ProfileValue"
-                        android:textColor="@color/emerald_600"
-                        tools:text="72 EXP" />
+                        android:textColor="@color/emerald_600" />
                 </LinearLayout>
 
                 <View style="@style/Widget.Reciclash.Divider" />
@@ -109,8 +103,7 @@
                         android:text="@string/profile_scans" />
                     <TextView
                         android:id="@+id/scansValue"
-                        style="@style/Text.ProfileValue"
-                        tools:text="4" />
+                        style="@style/Text.ProfileValue" />
                 </LinearLayout>
 
                 <View style="@style/Widget.Reciclash.Divider" />
@@ -122,8 +115,7 @@
                     <TextView
                         android:id="@+id/bonusValue"
                         style="@style/Text.ProfileValue"
-                        android:textColor="@color/amber_600"
-                        tools:text="14 / 100 pts" />
+                        android:textColor="@color/amber_600" />
                 </LinearLayout>
             </LinearLayout>
 

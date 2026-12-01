@@ -30,7 +30,7 @@ public final class Profile {
     @NonNull
     public String getInitial() {
         String name = getFullName().trim();
-        return name.isEmpty() ? "" : name.substring(0, 1).toUpperCase();
+        return name.isEmpty() ? "" : name.substring(0, 1).toUpperCase(java.util.Locale.getDefault());
     }
 
     @NonNull

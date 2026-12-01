@@ -14,8 +14,7 @@ import androidx.annotation.Nullable;
 import com.reciclash.app.R;
 
 /**
- * Fondo de puntos en cuadrícula. Reemplaza el {@code radial-gradient} repetido que la
- * simulación HTML usaba para el visor de cámara y el mapa del campus.
+ * Fondo decorativo de puntos en cuadrícula para el visor de cámara y el mapa del campus.
  */
 public class DotGridView extends View {
 

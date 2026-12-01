@@ -34,8 +34,7 @@
                     android:background="@drawable/bg_avatar_student"
                     android:gravity="center"
                     android:textColor="@color/dark_green"
-                    android:textSize="18sp"
-                    tools:text="C" />
+                    android:textSize="18sp" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -59,8 +58,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:textColor="@color/petrol"
-                        android:textSize="15sp"
-                        tools:text="Carlos Mendoza" />
+                        android:textSize="15sp" />
                 </LinearLayout>
 
                 <ImageButton
@@ -124,8 +122,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
                                 android:textColor="@color/white"
-                                android:textSize="26sp"
-                                tools:text="120 EXP" />
+                                android:textSize="26sp" />
 
                             <TextView
                                 android:id="@+id/nextLevelText"
@@ -134,8 +131,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
                                 android:textColor="@color/emerald_100"
-                                android:textSize="12sp"
-                                tools:text="Te faltan 30 EXP para el Nivel 2" />
+                                android:textSize="12sp" />
                         </LinearLayout>
 
                         <TextView
@@ -177,8 +173,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="@color/amber_300"
-                            android:textSize="12sp"
-                            tools:text="64 / 100 pts" />
+                            android:textSize="12sp" />
                     </LinearLayout>
 
                     <ProgressBar

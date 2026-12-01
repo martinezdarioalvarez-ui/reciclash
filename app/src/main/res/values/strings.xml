@@ -104,6 +104,7 @@
     <string name="history_exp">+%1$d EXP</string>
     <plurals name="history_quantity">
         <item quantity="one">%1$d pieza</item>
+        <item quantity="many">%1$d piezas</item>
         <item quantity="other">%1$d piezas</item>
     </plurals>
 
@@ -183,7 +184,6 @@
     <string name="prof_empty">Aún no hay canjes registrados. El canje con QR llegará en una próxima versión.</string>
     <string name="prof_camera_title">Lector QR</string>
     <string name="prof_camera_body">El canje de puntos con código QR estará disponible en una próxima versión.</string>
-    <string name="cancel">Cancelar</string>
 
     <!-- Sesión -->
     <string name="logout_done">Sesión cerrada correctamente</string>

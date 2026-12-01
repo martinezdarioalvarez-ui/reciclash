@@ -80,7 +80,9 @@ public class ScannerFragment extends Fragment {
         session = new ViewModelProvider(requireActivity()).get(SessionViewModel.class);
         if (!UiUtils.ensureSession(this)) return; // ruta protegida
 
-        if (savedInstanceState != null && viewModel.getPendingCameraUri() == null) {
+        if (savedInstanceState == null) {
+            binding.quantityInput.setText(String.valueOf(1)); // cantidad por defecto: 1 pieza
+        } else if (viewModel.getPendingCameraUri() == null) {
             String saved = savedInstanceState.getString(STATE_CAMERA_URI);
             if (saved != null) viewModel.setPendingCameraUri(Uri.parse(saved));
         }

@@ -21,8 +21,7 @@
             style="@style/Text.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="12sp"
-            tools:text="Ana Sofía Pérez" />
+            android:textSize="12sp" />
 
         <TextView
             android:id="@+id/studentMeta"
@@ -30,8 +29,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:textSize="11sp"
-            tools:text="Ing. Industrial • 3° A • 04/11/2026" />
+            android:textSize="11sp" />
     </LinearLayout>
 
     <LinearLayout
@@ -46,8 +44,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/emerald_600"
-            android:textSize="12sp"
-            tools:text="+100 Pts" />
+            android:textSize="12sp" />
 
         <TextView
             android:id="@+id/studentId"
@@ -56,7 +53,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:textColor="@color/slate_400"
-            android:textSize="11sp"
-            tools:text="REC-2026-001" />
+            android:textSize="11sp" />
     </LinearLayout>
 </LinearLayout>

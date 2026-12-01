@@ -9,13 +9,11 @@
     <LinearLayout style="@style/Widget.Reciclash.ProfileRow">
         <TextView
             android:id="@+id/statLabel"
-            style="@style/Text.ProfileLabel"
-            tools:text="Plástico" />
+            style="@style/Text.ProfileLabel" />
         <TextView
             android:id="@+id/statValue"
             style="@style/Text.ProfileValue"
-            android:textColor="@color/dark_green"
-            tools:text="3 • 30 EXP" />
+            android:textColor="@color/dark_green" />
     </LinearLayout>
 
     <View

@@ -219,8 +219,7 @@
                             android:layout_height="wrap_content"
                             android:importantForAutofill="no"
                             android:inputType="number"
-                            android:maxLength="2"
-                            android:text="1" />
+                            android:maxLength="2" />
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
 
@@ -264,7 +263,6 @@
                 android:textColor="@color/emerald_600"
                 android:textSize="13sp"
                 android:visibility="gone"
-                tools:text="Ganarás 20 EXP"
                 tools:visibility="visible" />
 
             <TextView
@@ -323,8 +321,7 @@
                         android:paddingHorizontal="8dp"
                         android:paddingVertical="2dp"
                         android:textColor="@color/emerald_800"
-                        android:textSize="11sp"
-                        tools:text="Plástico" />
+                        android:textSize="11sp" />
 
                     <TextView
                         android:id="@+id/resultItem"
@@ -333,8 +330,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:textColor="@color/dark_green"
-                        android:textSize="14sp"
-                        tools:text="Botella de agua" />
+                        android:textSize="14sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -349,8 +345,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textColor="@color/emerald_600"
-                        android:textSize="12sp"
-                        tools:text="+20 EXP" />
+                        android:textSize="12sp" />
 
                     <TextView
                         android:id="@+id/resultBonus"
@@ -359,8 +354,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:textColor="@color/amber_600"
-                        android:textSize="11sp"
-                        tools:text="+8 pts bonus" />
+                        android:textSize="11sp" />
                 </LinearLayout>
             </LinearLayout>
 
