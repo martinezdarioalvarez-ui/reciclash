@@ -9,3 +9,6 @@
 .externalNativeBuild/
 .cxx/
 .kotlin/
+
+# Credenciales locales de Supabase (usa .env.example como plantilla)
+.env
